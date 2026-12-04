@@ -769,14 +769,18 @@ WikiText-2 perplexity (↓). Both groups include the FP16/BF16 baseline.
 
 ```bibtex
 @article{llmquantizationsurvey,
-  title = {A Survey of Large Language Model Quantization: Representation, Optimization, System, Evaluation, Application and Frontier},
-  author = {Gao, Haotian and Zhang, Feng and Li, Changya and Yu, Guanghua and Tian, Yutong and Zhang, Xiaotong and Yu, Hong and Liu, Han},
-  journal = {arXiv preprint arXiv:2612.04985},
-  year = {2026},
-  eprint = {2612.04985},
-  archivePrefix = {arXiv},
-  primaryClass = {stat.ML},
-  doi = {10.48550/arXiv.2612.04985},
-  url = {https://arxiv.org/abs/2612.04985}
+  author       = {Haotian Gao and
+                  Feng Zhang and
+                  Changya Li and
+                  Guanghua Yu and
+                  Yutong Tian and
+                  Xiaotong Zhang and
+                  Hong Yu and
+                  Han Liu},
+  title        = {A Survey of Large Language Model Quantization: Representation, Optimization, System, Evaluation, Application and Frontier},
+  journal      = {arXiv},
+  volume       = {abs/2612.04985},
+  year         = {2026},
+  url          = {https://doi.org/10.48550/arXiv.2612.04985}
 }
 ```
