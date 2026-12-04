@@ -3,8 +3,8 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/PAPER-arXiv-9e2527?style=for-the-badge&amp;logo=arxiv&amp;logoColor=white" alt="Paper on arXiv (coming soon)">
-  <a href="#introduction"><img src="https://img.shields.io/badge/PROJECT-WEBSITE-245bdb?style=for-the-badge&amp;logo=googlechrome&amp;logoColor=white" alt="Project website overview"></a>
+  <a href="https://arxiv.org/abs/2612.04985"><img src="https://img.shields.io/badge/PAPER-arXiv-9e2527?style=for-the-badge&amp;logo=arxiv&amp;logoColor=white" alt="Paper on arXiv"></a>
+  <a href="https://dut-general-ai-lab.github.io/Awesome-LLM-Quantization/"><img src="https://img.shields.io/badge/PROJECT-WEBSITE-245bdb?style=for-the-badge&amp;logo=googlechrome&amp;logoColor=white" alt="Project website"></a>
   <a href="#bibtex"><img src="https://img.shields.io/badge/CITE-BIBTEX-6350a5?style=for-the-badge&amp;logo=latex&amp;logoColor=white" alt="BibTeX citation"></a>
 </p>
 
@@ -765,12 +765,16 @@ WikiText-2 perplexity (↓). Both groups include the FP16/BF16 baseline.
 </tbody>
 </table>
 
-# Bibtex
+# BibTeX
 
 ```bibtex
 @misc{llmquantizationsurvey,
   title = {A Survey of Large Language Model Quantization: Representation, Optimization, System, Evaluation, Application and Frontier},
   author = {Haotian Gao and Feng Zhang and Changya Li and Guanghua Yu and Yutong Tian and Xiaotong Zhang and Hong Yu and Han Liu},
-  note = {Manuscript draft}
+  year = {2026},
+  eprint = {2612.04985},
+  archivePrefix = {arXiv},
+  primaryClass = {stat.ML},
+  url = {https://arxiv.org/abs/2612.04985}
 }
 ```
