@@ -1,0 +1,3209 @@
+[
+  {
+    "method": "GPTQ",
+    "cite": "gptq2022",
+    "targets": "W",
+    "transf": "-",
+    "granularity": "Ch/Gr",
+    "mapping": "INT",
+    "bits": "Fixed",
+    "data": "Calib.",
+    "objective": "Lin.",
+    "variable": "E;upd.",
+    "system": "KI",
+    "group": "W",
+    "emphasis": {
+      "objective": [
+        0
+      ],
+      "variable": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "method": "AlphaTuning",
+    "cite": "alphatuning2022",
+    "targets": "W",
+    "transf": "-",
+    "granularity": "Ch/Gr",
+    "mapping": "BP",
+    "bits": "Fixed",
+    "data": "Train.",
+    "objective": "Wgt./Model",
+    "variable": "E;rule/upd.",
+    "system": "-",
+    "group": "W",
+    "emphasis": {
+      "mapping": [
+        0
+      ],
+      "variable": [
+        0,
+        1,
+        2
+      ]
+    },
+    "paperTitle": "AlphaTuning: Quantization-Aware Parameter-Efficient Adaptation of Large-Scale Pre-Trained Language Models",
+    "paperUrl": "https://doi.org/10.18653/v1/2022.findings-emnlp.240"
+  },
+  {
+    "method": "AF4",
+    "cite": "af42023",
+    "targets": "W",
+    "transf": "-",
+    "granularity": "Gr",
+    "mapping": "SCB",
+    "bits": "Fixed",
+    "data": "None",
+    "objective": "Wgt.",
+    "variable": "E;search",
+    "system": "-",
+    "group": "W",
+    "emphasis": {
+      "mapping": [
+        0
+      ],
+      "objective": [
+        0
+      ]
+    }
+  },
+  {
+    "method": "AWQ",
+    "cite": "awq2023",
+    "targets": "W",
+    "transf": "sc.",
+    "granularity": "Gr",
+    "mapping": "INT",
+    "bits": "Fixed",
+    "data": "Calib.",
+    "objective": "Wgt./Lin.",
+    "variable": "E/T;rule/search",
+    "system": "DI/OO/KI",
+    "group": "W",
+    "emphasis": {
+      "transf": [
+        0
+      ],
+      "variable": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "system": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "method": "FineQuant",
+    "cite": "finequant2023",
+    "targets": "W",
+    "transf": "-",
+    "granularity": "Ch/Gr",
+    "mapping": "INT",
+    "bits": "Fixed",
+    "data": "None",
+    "objective": "-",
+    "variable": "E;rule",
+    "system": "KI",
+    "group": "W",
+    "emphasis": {
+      "granularity": [
+        0,
+        1
+      ],
+      "system": [
+        0
+      ]
+    }
+  },
+  {
+    "method": "HQQ",
+    "cite": "hqq2023",
+    "targets": "W",
+    "transf": "-",
+    "granularity": "Gr",
+    "mapping": "INT",
+    "bits": "Fixed",
+    "data": "None",
+    "objective": "Wgt.",
+    "variable": "E;upd.",
+    "system": "-",
+    "group": "W",
+    "emphasis": {
+      "data": [
+        0
+      ],
+      "objective": [
+        0
+      ],
+      "variable": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "method": "PB-LLM",
+    "cite": "pbllm2023",
+    "targets": "W",
+    "transf": "-",
+    "granularity": "Ch",
+    "mapping": "BIN/INT",
+    "bits": "U-mix",
+    "data": "Train.",
+    "objective": "Wgt./Model",
+    "variable": "E/T/M;rule/upd.",
+    "system": "-",
+    "group": "W",
+    "emphasis": {
+      "mapping": [
+        0,
+        1
+      ],
+      "bits": [
+        0
+      ],
+      "variable": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  {
+    "method": "LoftQ",
+    "cite": "loftq2023",
+    "targets": "W",
+    "transf": "br.",
+    "granularity": "Tn/Gr",
+    "mapping": "INT/SCB",
+    "bits": "S-mix",
+    "data": "Train.",
+    "objective": "Wgt./Model",
+    "variable": "E/T/M;rule/upd.",
+    "system": "-",
+    "group": "W",
+    "emphasis": {
+      "objective": [
+        0
+      ],
+      "variable": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "paperTitle": "LoftQ: LoRA-Fine-Tuning-aware Quantization for Large Language Models",
+    "paperUrl": "https://openreview.net/forum?id=LzPWWPAdY4"
+  },
+  {
+    "method": "QuIP",
+    "cite": "quip2023",
+    "targets": "W",
+    "transf": "sc./rot.",
+    "granularity": "Tn",
+    "mapping": "INT",
+    "bits": "Fixed",
+    "data": "Calib.",
+    "objective": "Lin.",
+    "variable": "E/T;rule/upd.",
+    "system": "OO",
+    "group": "W",
+    "emphasis": {
+      "transf": [
+        0,
+        1
+      ],
+      "variable": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  {
+    "method": "SpQR",
+    "cite": "spqr2023",
+    "targets": "W",
+    "transf": "-",
+    "granularity": "Gr",
+    "mapping": "INT",
+    "bits": "U-mix",
+    "data": "Calib.",
+    "objective": "Lin.",
+    "variable": "E;rule/upd.",
+    "system": "OO/KI",
+    "group": "W",
+    "emphasis": {
+      "bits": [
+        0
+      ],
+      "system": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "method": "SqueezeLLM",
+    "cite": "squeezellm2023",
+    "targets": "W",
+    "transf": "-",
+    "granularity": "Ch",
+    "mapping": "SCB",
+    "bits": "U-mix",
+    "data": "Calib.",
+    "objective": "Wgt.",
+    "variable": "E;upd.",
+    "system": "OO/KI",
+    "group": "W",
+    "emphasis": {
+      "mapping": [
+        0
+      ],
+      "bits": [
+        0
+      ],
+      "objective": [
+        0
+      ],
+      "system": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "method": "AFPQ",
+    "cite": "afpq2024",
+    "targets": "W",
+    "transf": "-",
+    "granularity": "Gr",
+    "mapping": "SCB/FP",
+    "bits": "Fixed",
+    "data": "None",
+    "objective": "Wgt.",
+    "variable": "E;rule",
+    "system": "DI/OO/KI",
+    "group": "W",
+    "emphasis": {
+      "mapping": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "method": "Any-Prec.",
+    "cite": "anyprecisionllm2024",
+    "targets": "W",
+    "transf": "-",
+    "granularity": "Ch",
+    "mapping": "SCB/BP",
+    "bits": "Adapt.",
+    "data": "Calib.",
+    "objective": "Wgt.",
+    "variable": "E;upd.",
+    "system": "DI/OO/KI",
+    "group": "W",
+    "emphasis": {
+      "mapping": [
+        0,
+        1
+      ],
+      "bits": [
+        0
+      ],
+      "system": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "method": "APTQ",
+    "cite": "aptq2024",
+    "targets": "W",
+    "transf": "-",
+    "granularity": "Gr",
+    "mapping": "INT",
+    "bits": "S-mix",
+    "data": "Calib.",
+    "objective": "Lin./Mod.",
+    "variable": "E;rule/upd.",
+    "system": "-",
+    "group": "W",
+    "emphasis": {
+      "bits": [
+        0
+      ],
+      "objective": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "method": "AQLM",
+    "cite": "aqlm2024",
+    "targets": "W",
+    "transf": "-",
+    "granularity": "Tn/Ch/Gr",
+    "mapping": "VCB",
+    "bits": "Fixed",
+    "data": "Calib.",
+    "objective": "Wgt./Lin./Blk.",
+    "variable": "E/M;search/upd.",
+    "system": "DI/OO/KI",
+    "group": "W",
+    "emphasis": {
+      "mapping": [
+        0
+      ],
+      "objective": [
+        0,
+        1,
+        2
+      ],
+      "variable": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "system": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "method": "BiLLM",
+    "cite": "billm2024",
+    "targets": "W",
+    "transf": "-",
+    "granularity": "Gr",
+    "mapping": "BIN",
+    "bits": "S-mix",
+    "data": "Calib.",
+    "objective": "Wgt./Lin.",
+    "variable": "E;rule/search/upd.",
+    "system": "-",
+    "group": "W",
+    "emphasis": {
+      "mapping": [
+        0
+      ],
+      "bits": [
+        0
+      ],
+      "variable": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  {
+    "method": "BitDistiller",
+    "cite": "bitdistiller2024",
+    "targets": "W",
+    "transf": "-",
+    "granularity": "Gr",
+    "mapping": "INT/SCB",
+    "bits": "Fixed",
+    "data": "Train.",
+    "objective": "Lin./Model",
+    "variable": "E/M;rule/search/upd.",
+    "system": "-",
+    "group": "W",
+    "emphasis": {
+      "objective": [
+        0,
+        1
+      ],
+      "variable": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  {
+    "method": "BitStack",
+    "cite": "bitstack2024",
+    "targets": "W",
+    "transf": "sc.",
+    "granularity": "-",
+    "mapping": "BIN",
+    "bits": "Adapt.",
+    "data": "Calib.",
+    "objective": "Wgt./Model",
+    "variable": "E/T;rule/search/upd.",
+    "system": "DI/OO/KI",
+    "group": "W",
+    "emphasis": {
+      "mapping": [
+        0
+      ],
+      "bits": [
+        0
+      ],
+      "variable": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "system": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "method": "CALDERA",
+    "cite": "caldera2024",
+    "targets": "W",
+    "transf": "rot./br.",
+    "granularity": "Gr",
+    "mapping": "VCB",
+    "bits": "Fixed",
+    "data": "Calib.",
+    "objective": "Lin.",
+    "variable": "E/T;rule/upd.",
+    "system": "-",
+    "group": "W",
+    "emphasis": {
+      "transf": [
+        0,
+        1
+      ],
+      "objective": [
+        0
+      ],
+      "variable": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  {
+    "method": "EfficientQAT",
+    "cite": "efficientqat2024",
+    "targets": "W",
+    "transf": "-",
+    "granularity": "Gr",
+    "mapping": "INT",
+    "bits": "Fixed",
+    "data": "Train.",
+    "objective": "Blk./Model",
+    "variable": "E/M;rule/upd.",
+    "system": "-",
+    "group": "W",
+    "emphasis": {
+      "objective": [
+        0,
+        1
+      ],
+      "variable": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  {
+    "method": "FLUTE",
+    "cite": "flute2024",
+    "targets": "W",
+    "transf": "-",
+    "granularity": "Gr",
+    "mapping": "SCB",
+    "bits": "Fixed",
+    "data": "Calib.",
+    "objective": "Model",
+    "variable": "E;rule/upd.",
+    "system": "DI/OO/KI",
+    "group": "W",
+    "emphasis": {
+      "system": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "method": "GPTVQ",
+    "cite": "gptvq2024",
+    "targets": "W",
+    "transf": "-",
+    "granularity": "Gr",
+    "mapping": "VCB",
+    "bits": "Fixed",
+    "data": "Calib.",
+    "objective": "Wgt./Lin.",
+    "variable": "E;rule/upd.",
+    "system": "DI/OO/KI",
+    "group": "W",
+    "emphasis": {
+      "mapping": [
+        0
+      ],
+      "variable": [
+        0,
+        1,
+        2
+      ],
+      "system": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "method": "LCQ",
+    "cite": "lcq2024",
+    "targets": "W",
+    "transf": "sc.",
+    "granularity": "Gr",
+    "mapping": "SCB/INT",
+    "bits": "Fixed",
+    "data": "Calib.",
+    "objective": "Wgt./Lin./Blk.",
+    "variable": "E/T;rule/search/upd.",
+    "system": "-",
+    "group": "W",
+    "emphasis": {
+      "mapping": [
+        0,
+        1
+      ],
+      "variable": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  {
+    "method": "LeanQuant",
+    "cite": "leanquant2024",
+    "targets": "W",
+    "transf": "-",
+    "granularity": "Ch/Gr",
+    "mapping": "INT/SCB",
+    "bits": "Fixed",
+    "data": "Calib.",
+    "objective": "Wgt./Lin.",
+    "variable": "E;rule/search/upd.",
+    "system": "-",
+    "group": "W",
+    "emphasis": {
+      "mapping": [
+        0,
+        1
+      ],
+      "objective": [
+        0
+      ],
+      "variable": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "paperTitle": "LeanQuant: Accurate and Scalable Large Language Model Quantization with Loss-error-aware Grid",
+    "paperUrl": "https://openreview.net/forum?id=ISqx8giekS"
+  },
+  {
+    "method": "LUT-GEMM",
+    "cite": "lutgemm2024",
+    "targets": "W",
+    "transf": "-",
+    "granularity": "Gr",
+    "mapping": "INT/BP",
+    "bits": "Fixed",
+    "data": "None",
+    "objective": "-",
+    "variable": "E;rule",
+    "system": "DI/OO/KI",
+    "group": "W",
+    "emphasis": {
+      "granularity": [
+        0
+      ],
+      "system": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "method": "MARLIN",
+    "cite": "marlin2024",
+    "targets": "W",
+    "transf": "-",
+    "granularity": "Gr",
+    "mapping": "INT",
+    "bits": "Fixed",
+    "data": "Calib.",
+    "objective": "Lin.",
+    "variable": "E;search/upd.",
+    "system": "DI/OO/KI",
+    "group": "W",
+    "emphasis": {
+      "system": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "method": "MixPE",
+    "cite": "mixpe2024",
+    "targets": "W",
+    "transf": "-",
+    "granularity": "Gr",
+    "mapping": "INT",
+    "bits": "Fixed",
+    "data": "Calib.",
+    "objective": "Wgt.",
+    "variable": "E;rule/search",
+    "system": "OO/HS",
+    "group": "W",
+    "emphasis": {
+      "system": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "method": "OneBit",
+    "cite": "onebit2024",
+    "targets": "W",
+    "transf": "-",
+    "granularity": "Ch",
+    "mapping": "BIN",
+    "bits": "Fixed",
+    "data": "Train.",
+    "objective": "Wgt./Model",
+    "variable": "E/M;rule/upd.",
+    "system": "OO",
+    "group": "W",
+    "emphasis": {
+      "mapping": [
+        0
+      ],
+      "variable": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  {
+    "method": "QERA",
+    "cite": "qera2024",
+    "targets": "W",
+    "transf": "br.",
+    "granularity": "Gr",
+    "mapping": "INT",
+    "bits": "Fixed",
+    "data": "Calib.",
+    "objective": "Lin.",
+    "variable": "E/T;rule",
+    "system": "-",
+    "group": "W",
+    "emphasis": {
+      "transf": [
+        0
+      ],
+      "objective": [
+        0
+      ],
+      "variable": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "method": "QTIP",
+    "cite": "qtip2024",
+    "targets": "W",
+    "transf": "rot.",
+    "granularity": "Tn/Gr",
+    "mapping": "VCB",
+    "bits": "Fixed",
+    "data": "Calib.",
+    "objective": "Wgt./Lin./Blk./Model",
+    "variable": "E/T/M;rule/search/upd.",
+    "system": "DI/OO/KI",
+    "group": "W",
+    "emphasis": {
+      "mapping": [
+        0
+      ],
+      "variable": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "system": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "method": "QuIP#",
+    "cite": "quipsharp2024",
+    "targets": "W",
+    "transf": "sc./rot.",
+    "granularity": "Tn/Gr",
+    "mapping": "VCB",
+    "bits": "Fixed",
+    "data": "Calib.",
+    "objective": "Wgt./Lin./Blk./Model",
+    "variable": "E/T/M;rule/search/upd.",
+    "system": "DI/OO/KI",
+    "group": "W",
+    "emphasis": {
+      "transf": [
+        0,
+        1
+      ],
+      "mapping": [
+        0
+      ],
+      "variable": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "system": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "method": "ShiftAddLLM",
+    "cite": "shiftaddllm2024",
+    "targets": "W",
+    "transf": "-",
+    "granularity": "Gr",
+    "mapping": "BP/Log",
+    "bits": "S-mix",
+    "data": "Calib.",
+    "objective": "Wgt./Lin.",
+    "variable": "E;rule/search/upd.",
+    "system": "OO/KI/HS",
+    "group": "W",
+    "emphasis": {
+      "mapping": [
+        0,
+        1
+      ],
+      "bits": [
+        0
+      ],
+      "objective": [
+        0,
+        1
+      ],
+      "system": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "method": "SliM-LLM",
+    "cite": "slimllm2024",
+    "targets": "W",
+    "transf": "-",
+    "granularity": "Gr",
+    "mapping": "INT/BIN",
+    "bits": "S-mix",
+    "data": "Calib.",
+    "objective": "Wgt./Lin.",
+    "variable": "E;rule/search/upd.",
+    "system": "DI/OO/KI",
+    "group": "W",
+    "emphasis": {
+      "bits": [
+        0
+      ],
+      "objective": [
+        0,
+        1
+      ],
+      "variable": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "system": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "method": "Spectra",
+    "cite": "spectra2024",
+    "targets": "W",
+    "transf": "-",
+    "granularity": "Tn",
+    "mapping": "TER",
+    "bits": "Fixed",
+    "data": "Train.",
+    "objective": "Model",
+    "variable": "E/M;rule/upd.",
+    "system": "-",
+    "group": "W",
+    "emphasis": {
+      "mapping": [
+        0
+      ],
+      "variable": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  {
+    "method": "TernaryLLM",
+    "cite": "ternaryllm2024",
+    "targets": "W",
+    "transf": "-",
+    "granularity": "Gr/Ch",
+    "mapping": "TER",
+    "bits": "Fixed",
+    "data": "Train.",
+    "objective": "Model",
+    "variable": "E/M;rule/upd.",
+    "system": "OO",
+    "group": "W",
+    "emphasis": {
+      "mapping": [
+        0
+      ],
+      "objective": [
+        0
+      ],
+      "variable": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  {
+    "method": "VPTQ",
+    "cite": "vptq2024",
+    "targets": "W",
+    "transf": "-",
+    "granularity": "Gr",
+    "mapping": "VCB",
+    "bits": "Fixed",
+    "data": "Calib.",
+    "objective": "Wgt./Lin./Blk.",
+    "variable": "E/M;upd.",
+    "system": "OO/KI",
+    "group": "W",
+    "emphasis": {
+      "mapping": [
+        0
+      ],
+      "variable": [
+        0,
+        1,
+        2
+      ],
+      "system": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "method": "AMQ",
+    "cite": "amq2025",
+    "targets": "W",
+    "transf": "sc.",
+    "granularity": "Gr",
+    "mapping": "INT",
+    "bits": "S-mix",
+    "data": "Calib.",
+    "objective": "Wgt./Lin./Model",
+    "variable": "E/T;rule/search/upd.",
+    "system": "DI/OO",
+    "group": "W",
+    "emphasis": {
+      "bits": [
+        0
+      ],
+      "objective": [
+        0,
+        1,
+        2
+      ],
+      "variable": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  {
+    "method": "BitMoD",
+    "cite": "bitmod2025",
+    "targets": "W",
+    "transf": "-",
+    "granularity": "Ch/Gr",
+    "mapping": "INT/FP",
+    "bits": "Fixed",
+    "data": "None",
+    "objective": "Wgt.",
+    "variable": "E;rule/search",
+    "system": "OO/HS",
+    "group": "W",
+    "emphasis": {
+      "mapping": [
+        0,
+        1
+      ],
+      "variable": [
+        0,
+        1,
+        2
+      ],
+      "system": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "method": "BOF4",
+    "cite": "bof42025",
+    "targets": "W",
+    "transf": "-",
+    "granularity": "Gr",
+    "mapping": "SCB",
+    "bits": "Fixed",
+    "data": "None",
+    "objective": "Wgt.",
+    "variable": "E;rule/upd.",
+    "system": "-",
+    "group": "W",
+    "emphasis": {
+      "mapping": [
+        0
+      ],
+      "objective": [
+        0
+      ],
+      "variable": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "method": "Fairy2i",
+    "cite": "fairy2i2025",
+    "targets": "W",
+    "transf": "-",
+    "granularity": "Tn",
+    "mapping": "Cplx.",
+    "bits": "Fixed",
+    "data": "Train.",
+    "objective": "Model",
+    "variable": "E/M;rule/upd.",
+    "system": "OO",
+    "group": "W",
+    "emphasis": {
+      "mapping": [
+        0
+      ],
+      "variable": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "system": [
+        0
+      ]
+    }
+  },
+  {
+    "method": "FBQuant",
+    "cite": "fbquant2025",
+    "targets": "W",
+    "transf": "br.",
+    "granularity": "Gr",
+    "mapping": "INT",
+    "bits": "Fixed",
+    "data": "Calib.",
+    "objective": "Lin.",
+    "variable": "E/T;rule/upd.",
+    "system": "OO/KI",
+    "group": "W",
+    "emphasis": {
+      "objective": [
+        0
+      ],
+      "variable": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "system": [
+        0,
+        1
+      ]
+    },
+    "paperTitle": "FBQuant: FeedBack Quantization for Large Language Models",
+    "paperUrl": "https://doi.org/10.24963/ijcai.2025/844"
+  },
+  {
+    "method": "FineQ",
+    "cite": "fineq2025",
+    "targets": "W",
+    "transf": "-",
+    "granularity": "Ch/Gr",
+    "mapping": "INT",
+    "bits": "U-mix",
+    "data": "None",
+    "objective": "Wgt.",
+    "variable": "E;rule/search",
+    "system": "OO/HS",
+    "group": "W",
+    "emphasis": {
+      "bits": [
+        0
+      ],
+      "system": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "method": "GuidedQuant",
+    "cite": "guidedquant2025",
+    "targets": "W",
+    "transf": "-",
+    "granularity": "Ch",
+    "mapping": "SCB",
+    "bits": "Fixed",
+    "data": "Calib.",
+    "objective": "Wgt./Lin.",
+    "variable": "E;upd.",
+    "system": "OO",
+    "group": "W",
+    "emphasis": {
+      "mapping": [
+        0
+      ],
+      "objective": [
+        0,
+        1
+      ],
+      "variable": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "method": "L4Q",
+    "cite": "l4q2025",
+    "targets": "W",
+    "transf": "-",
+    "granularity": "Gr",
+    "mapping": "INT",
+    "bits": "Fixed",
+    "data": "Train.",
+    "objective": "Model",
+    "variable": "E/M;rule/upd.",
+    "system": "OO",
+    "group": "W",
+    "emphasis": {
+      "variable": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "system": [
+        0
+      ]
+    }
+  },
+  {
+    "method": "RILQ",
+    "cite": "rilq2025",
+    "targets": "W",
+    "transf": "br.",
+    "granularity": "Gr",
+    "mapping": "INT",
+    "bits": "Fixed",
+    "data": "Calib.",
+    "objective": "Blk./Model",
+    "variable": "E/T;upd.",
+    "system": "-",
+    "group": "W",
+    "emphasis": {
+      "objective": [
+        0,
+        1
+      ],
+      "variable": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "method": "SEPTQ",
+    "cite": "septq2025",
+    "targets": "W",
+    "transf": "-",
+    "granularity": "Ch",
+    "mapping": "INT",
+    "bits": "U-mix",
+    "data": "Calib.",
+    "objective": "Wgt./Lin.",
+    "variable": "E;search/upd.",
+    "system": "-",
+    "group": "W",
+    "emphasis": {
+      "bits": [
+        0
+      ],
+      "variable": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "method": "SLiM",
+    "cite": "slim2025",
+    "targets": "W",
+    "transf": "br.",
+    "granularity": "Tn/Gr",
+    "mapping": "INT",
+    "bits": "Fixed",
+    "data": "Calib.",
+    "objective": "Wgt.",
+    "variable": "E/T;rule/search",
+    "system": "DI/OO",
+    "group": "W",
+    "emphasis": {
+      "transf": [
+        0
+      ],
+      "variable": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  {
+    "method": "AnyBCQ",
+    "cite": "anybcq2026",
+    "targets": "W",
+    "transf": "-",
+    "granularity": "Gr",
+    "mapping": "BP",
+    "bits": "Adapt.",
+    "data": "Calib.",
+    "objective": "Wgt./Blk.",
+    "variable": "E;upd.",
+    "system": "OO/KI",
+    "group": "W",
+    "emphasis": {
+      "mapping": [
+        0
+      ],
+      "bits": [
+        0
+      ],
+      "variable": [
+        0,
+        1
+      ],
+      "system": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "method": "BoA",
+    "cite": "boa2026",
+    "targets": "W",
+    "transf": "-",
+    "granularity": "Ch",
+    "mapping": "INT",
+    "bits": "Fixed",
+    "data": "Calib.",
+    "objective": "Lin./Mod.",
+    "variable": "E;rule/search/upd.",
+    "system": "-",
+    "group": "W",
+    "emphasis": {
+      "objective": [
+        0,
+        1
+      ],
+      "variable": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  {
+    "method": "BPDQ",
+    "cite": "bpdq2026",
+    "targets": "W",
+    "transf": "-",
+    "granularity": "Gr",
+    "mapping": "BP",
+    "bits": "Fixed",
+    "data": "Calib.",
+    "objective": "Lin.",
+    "variable": "E;rule/search/upd.",
+    "system": "DI/OO/KI",
+    "group": "W",
+    "emphasis": {
+      "mapping": [
+        0
+      ],
+      "objective": [
+        0
+      ],
+      "variable": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  {
+    "method": "D²Quant",
+    "cite": "d2quant2026",
+    "targets": "W",
+    "transf": "sc./aff.",
+    "granularity": "Ch",
+    "mapping": "INT",
+    "bits": "Fixed",
+    "data": "Calib.",
+    "objective": "Wgt./Mod.",
+    "variable": "E/T;rule/upd.",
+    "system": "-",
+    "group": "W",
+    "emphasis": {
+      "transf": [
+        0,
+        1
+      ],
+      "objective": [
+        0,
+        1
+      ],
+      "variable": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "paperTitle": "D²Quant: Accurate Low-bit Post-Training Weight Quantization for LLMs",
+    "paperUrl": "https://doi.org/10.48550/arXiv.2602.02546"
+  },
+  {
+    "method": "QTALE",
+    "cite": "qtale2026",
+    "targets": "W",
+    "transf": "sc.",
+    "granularity": "Gr",
+    "mapping": "INT",
+    "bits": "Fixed",
+    "data": "Train.",
+    "objective": "Wgt./Lin./Model",
+    "variable": "E/T/M;rule/search/upd.",
+    "system": "OO/KI",
+    "group": "W",
+    "emphasis": {
+      "objective": [
+        0,
+        1,
+        2
+      ],
+      "variable": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "system": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "method": "Tequila",
+    "cite": "tequila2026",
+    "targets": "W",
+    "transf": "-",
+    "granularity": "Gr",
+    "mapping": "TER",
+    "bits": "Fixed",
+    "data": "Train.",
+    "objective": "Model",
+    "variable": "E/M;rule/upd.",
+    "system": "OO",
+    "group": "W",
+    "emphasis": {
+      "variable": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "system": [
+        0
+      ]
+    }
+  },
+  {
+    "method": "TurboBoA",
+    "cite": "turboboa2026",
+    "targets": "W",
+    "transf": "-",
+    "granularity": "Ch",
+    "mapping": "INT",
+    "bits": "Fixed",
+    "data": "Calib.",
+    "objective": "Lin./Mod.",
+    "variable": "E;search/upd.",
+    "system": "-",
+    "group": "W",
+    "emphasis": {
+      "objective": [
+        0,
+        1
+      ],
+      "variable": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "method": "Two-Stage GO",
+    "cite": "tsgo2026",
+    "targets": "W",
+    "transf": "-",
+    "granularity": "Gr",
+    "mapping": "INT",
+    "bits": "Fixed",
+    "data": "Calib.",
+    "objective": "Lin.",
+    "variable": "E;rule/search/upd.",
+    "system": "-",
+    "group": "W",
+    "emphasis": {
+      "objective": [
+        0
+      ],
+      "variable": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "paperTitle": "Two-Stage Grid Optimization for Group-wise Quantization of LLMs",
+    "paperUrl": "https://doi.org/10.48550/arXiv.2602.02126"
+  },
+  {
+    "method": "Quant-Noise",
+    "cite": "quantnoise2020",
+    "targets": "W/A",
+    "transf": "-",
+    "granularity": "Tn/Ch",
+    "mapping": "INT/VCB",
+    "bits": "Fixed",
+    "data": "Train.",
+    "objective": "Wgt./Model",
+    "variable": "E/M;rule/search/upd.",
+    "system": "-",
+    "group": "W/A",
+    "emphasis": {
+      "objective": [
+        1
+      ],
+      "variable": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "paperTitle": "Training with Quantization Noise for Extreme Model Compression",
+    "paperUrl": "https://openreview.net/forum?id=dV19Yyi1fS3"
+  },
+  {
+    "method": "DQ-BART",
+    "cite": "dqbart2022",
+    "targets": "W/A",
+    "transf": "-",
+    "granularity": "Tn",
+    "mapping": "INT/TER",
+    "bits": "Fixed",
+    "data": "Train.",
+    "objective": "Model",
+    "variable": "E/M;rule/upd.",
+    "system": "-",
+    "group": "W/A",
+    "emphasis": {
+      "objective": [
+        0
+      ],
+      "variable": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "paperTitle": "DQ-BART: Efficient Sequence-to-Sequence Model via Joint Distillation and Quantization",
+    "paperUrl": "https://doi.org/10.18653/v1/2022.acl-short.22"
+  },
+  {
+    "method": "LLM.int8()",
+    "cite": "llmint82022",
+    "targets": "W/A",
+    "transf": "-",
+    "granularity": "Ch/Tk",
+    "mapping": "INT",
+    "bits": "S-mix",
+    "data": "None",
+    "objective": "-",
+    "variable": "E;rule",
+    "system": "DI/OO",
+    "group": "W/A",
+    "emphasis": {
+      "granularity": [
+        0,
+        1
+      ],
+      "bits": [
+        0
+      ],
+      "system": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "method": "QuantGPT",
+    "cite": "quantgpt2022",
+    "targets": "W/A",
+    "transf": "-",
+    "granularity": "Tn/Ch",
+    "mapping": "INT",
+    "bits": "Fixed",
+    "data": "Train.",
+    "objective": "Model",
+    "variable": "E/M;rule/upd.",
+    "system": "-",
+    "group": "W/A",
+    "emphasis": {
+      "objective": [
+        0
+      ],
+      "variable": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "paperTitle": "Compression of Generative Pre-trained Language Models via Quantization",
+    "paperUrl": "https://doi.org/10.18653/v1/2022.acl-long.331"
+  },
+  {
+    "method": "Quadapter",
+    "cite": "quadapter2022",
+    "targets": "W/A",
+    "transf": "sc.",
+    "granularity": "Tn",
+    "mapping": "INT",
+    "bits": "Fixed",
+    "data": "Train.",
+    "objective": "Mod./Model",
+    "variable": "E/T;rule/upd.",
+    "system": "OO",
+    "group": "W/A",
+    "emphasis": {
+      "transf": [
+        0
+      ],
+      "objective": [
+        1
+      ],
+      "variable": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "paperTitle": "Quadapter: Adapter for GPT-2 Quantization",
+    "paperUrl": "https://doi.org/10.18653/v1/2022.findings-emnlp.185"
+  },
+  {
+    "method": "SmoothQuant",
+    "cite": "smoothquant2022",
+    "targets": "W/A",
+    "transf": "sc.",
+    "granularity": "Tn",
+    "mapping": "INT",
+    "bits": "Fixed",
+    "data": "Calib.",
+    "objective": "-",
+    "variable": "E/T;rule/search",
+    "system": "DI/OO",
+    "group": "W/A",
+    "emphasis": {
+      "transf": [
+        0
+      ],
+      "variable": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "system": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "method": "ZeroQuant",
+    "cite": "zeroquant2022",
+    "targets": "W/A",
+    "transf": "-",
+    "granularity": "Tk/Gr",
+    "mapping": "INT",
+    "bits": "Fixed",
+    "data": "Calib.",
+    "objective": "Blk.",
+    "variable": "E/M;rule/upd.",
+    "system": "DI/OO/KI",
+    "group": "W/A",
+    "emphasis": {
+      "granularity": [
+        0,
+        1
+      ],
+      "system": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "method": "BitNet",
+    "cite": "bitnet2023",
+    "targets": "W/A",
+    "transf": "-",
+    "granularity": "Tn/Tk",
+    "mapping": "BIN/INT",
+    "bits": "Fixed",
+    "data": "Train.",
+    "objective": "Model",
+    "variable": "E/M;rule/upd.",
+    "system": "OO",
+    "group": "W/A",
+    "emphasis": {
+      "mapping": [
+        0,
+        1
+      ],
+      "variable": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "system": [
+        0
+      ]
+    }
+  },
+  {
+    "method": "FP8-LM",
+    "cite": "fp8lm2023",
+    "targets": "W/A",
+    "transf": "-",
+    "granularity": "Tn",
+    "mapping": "FP",
+    "bits": "Fixed",
+    "data": "Train.",
+    "objective": "Model",
+    "variable": "E/M;rule/upd.",
+    "system": "-",
+    "group": "W/A",
+    "emphasis": {
+      "variable": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  {
+    "method": "LLM-FP4",
+    "cite": "llmfp42023",
+    "targets": "W/A",
+    "transf": "sc.",
+    "granularity": "Tn/Ch",
+    "mapping": "FP",
+    "bits": "Fixed",
+    "data": "Calib.",
+    "objective": "Lin.",
+    "variable": "E/T;rule/search",
+    "system": "OO/HS",
+    "group": "W/A",
+    "emphasis": {
+      "transf": [
+        0
+      ],
+      "granularity": [
+        0,
+        1
+      ],
+      "mapping": [
+        0
+      ],
+      "variable": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  {
+    "method": "MX formats",
+    "cite": "microscaling2023",
+    "targets": "W/A",
+    "transf": "-",
+    "granularity": "Gr",
+    "mapping": "INT/FP",
+    "bits": "Fixed",
+    "data": "None",
+    "objective": "-",
+    "variable": "E;rule",
+    "system": "OO/HS",
+    "group": "W/A",
+    "emphasis": {
+      "granularity": [
+        0
+      ],
+      "mapping": [
+        0,
+        1
+      ],
+      "system": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "method": "OS+",
+    "cite": "outliersuppressionplus2023",
+    "targets": "W/A",
+    "transf": "aff.",
+    "granularity": "Tn/Ch/Gr/Tk",
+    "mapping": "INT",
+    "bits": "Fixed",
+    "data": "Calib.",
+    "objective": "Lin./Mod.",
+    "variable": "E/T;rule/search",
+    "system": "OO",
+    "group": "W/A",
+    "emphasis": {
+      "transf": [
+        0
+      ],
+      "variable": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  {
+    "method": "ZeroQuant-V2",
+    "cite": "zeroquantv22023",
+    "targets": "W/A",
+    "transf": "br.",
+    "granularity": "Gr/Ch",
+    "mapping": "INT",
+    "bits": "S-mix",
+    "data": "Calib.",
+    "objective": "Wgt./Lin.",
+    "variable": "E/T;rule/upd.",
+    "system": "-",
+    "group": "W/A",
+    "emphasis": {
+      "transf": [
+        0
+      ]
+    }
+  },
+  {
+    "method": "BitNet b1.58",
+    "cite": "bitnetb1582024",
+    "targets": "W/A",
+    "transf": "-",
+    "granularity": "Tn/Tk",
+    "mapping": "TER/INT",
+    "bits": "Fixed",
+    "data": "Train.",
+    "objective": "Model",
+    "variable": "E/M;rule/upd.",
+    "system": "DI/OO",
+    "group": "W/A",
+    "emphasis": {
+      "mapping": [
+        0,
+        1
+      ],
+      "system": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "method": "DuQuant",
+    "cite": "duquant2024",
+    "targets": "W/A",
+    "transf": "sc./rot.",
+    "granularity": "Ch/Tk",
+    "mapping": "INT",
+    "bits": "Fixed",
+    "data": "Calib.",
+    "objective": "-",
+    "variable": "E/T;rule/upd.",
+    "system": "-",
+    "group": "W/A",
+    "emphasis": {
+      "transf": [
+        0,
+        1
+      ],
+      "variable": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  {
+    "method": "FlightLLM",
+    "cite": "flightllm2024",
+    "targets": "W/A",
+    "transf": "sc.",
+    "granularity": "-",
+    "mapping": "INT",
+    "bits": "S-mix",
+    "data": "Calib.",
+    "objective": "Model",
+    "variable": "E/T/M;rule/upd.",
+    "system": "DI/OO/HS",
+    "group": "W/A",
+    "emphasis": {
+      "system": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "method": "FP8 LLM",
+    "cite": "fp8llm2024",
+    "targets": "W/A",
+    "transf": "-",
+    "granularity": "Tn",
+    "mapping": "FP",
+    "bits": "Fixed",
+    "data": "Train.",
+    "objective": "Model",
+    "variable": "E/M;rule/upd.",
+    "system": "OO",
+    "group": "W/A",
+    "emphasis": {
+      "variable": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  {
+    "method": "LQER",
+    "cite": "lqer2024",
+    "targets": "W/A",
+    "transf": "br.",
+    "granularity": "Gr",
+    "mapping": "INT",
+    "bits": "Fixed",
+    "data": "Calib.",
+    "objective": "Wgt.",
+    "variable": "E/T;rule",
+    "system": "OO/HS",
+    "group": "W/A",
+    "emphasis": {
+      "transf": [
+        0
+      ],
+      "variable": [
+        0,
+        1,
+        2
+      ],
+      "system": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "method": "LRQuant",
+    "cite": "lrquant2024",
+    "targets": "W/A",
+    "transf": "aff.",
+    "granularity": "Ch/Tk",
+    "mapping": "INT",
+    "bits": "Fixed",
+    "data": "Calib.",
+    "objective": "Blk.",
+    "variable": "E/T;rule/upd.",
+    "system": "OO",
+    "group": "W/A",
+    "emphasis": {
+      "transf": [
+        0
+      ],
+      "objective": [
+        0
+      ],
+      "variable": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  {
+    "method": "LUT-TC",
+    "cite": "luttensorcore2024",
+    "targets": "W/A",
+    "transf": "-",
+    "granularity": "Gr",
+    "mapping": "INT/BP",
+    "bits": "Fixed",
+    "data": "None",
+    "objective": "-",
+    "variable": "E;rule",
+    "system": "DI/OO/KI/HS",
+    "group": "W/A",
+    "emphasis": {
+      "system": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  {
+    "method": "OutlierTune",
+    "cite": "outliertune2024",
+    "targets": "W/A",
+    "transf": "aff.",
+    "granularity": "Ch/Tk",
+    "mapping": "INT",
+    "bits": "Fixed",
+    "data": "Calib.",
+    "objective": "-",
+    "variable": "E/T;rule",
+    "system": "OO",
+    "group": "W/A",
+    "emphasis": {
+      "transf": [
+        0
+      ],
+      "granularity": [
+        0,
+        1
+      ],
+      "system": [
+        0
+      ]
+    }
+  },
+  {
+    "method": "QLLM",
+    "cite": "qllm2024",
+    "targets": "W/A",
+    "transf": "split.",
+    "granularity": "Ch/Tk",
+    "mapping": "INT",
+    "bits": "Fixed",
+    "data": "Calib.",
+    "objective": "Lin./Mod./Blk.",
+    "variable": "E/T/M;rule/search/upd.",
+    "system": "OO/KI",
+    "group": "W/A",
+    "emphasis": {
+      "transf": [
+        0
+      ],
+      "variable": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  },
+  {
+    "method": "ASER",
+    "cite": "aser2025",
+    "targets": "W/A",
+    "transf": "sc./br.",
+    "granularity": "Ch/Tk",
+    "mapping": "INT",
+    "bits": "Fixed",
+    "data": "Calib.",
+    "objective": "Lin.",
+    "variable": "E/T;rule",
+    "system": "-",
+    "group": "W/A",
+    "emphasis": {
+      "transf": [
+        0,
+        1
+      ],
+      "objective": [
+        0
+      ],
+      "variable": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "method": "COAT",
+    "cite": "coat2025",
+    "targets": "W/A",
+    "transf": "-",
+    "granularity": "Tn/Gr",
+    "mapping": "FP",
+    "bits": "Fixed",
+    "data": "Train.",
+    "objective": "Model",
+    "variable": "E/M;rule/upd.",
+    "system": "OO",
+    "group": "W/A",
+    "emphasis": {
+      "granularity": [
+        0,
+        1
+      ],
+      "variable": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "system": [
+        0
+      ]
+    }
+  },
+  {
+    "method": "FP4 training",
+    "cite": "fp4training2025",
+    "targets": "W/A",
+    "transf": "-",
+    "granularity": "Ch/Tk",
+    "mapping": "FP",
+    "bits": "U-mix",
+    "data": "Train.",
+    "objective": "Model",
+    "variable": "E/M;rule/upd.",
+    "system": "OO",
+    "group": "W/A",
+    "emphasis": {
+      "variable": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  {
+    "method": "GPTAQ",
+    "cite": "gptaq2025",
+    "targets": "W/A",
+    "transf": "rot.",
+    "granularity": "Ch/Gr/Tk",
+    "mapping": "INT",
+    "bits": "Fixed",
+    "data": "Calib.",
+    "objective": "Wgt./Lin.",
+    "variable": "E/T;rule/search/upd.",
+    "system": "-",
+    "group": "W/A",
+    "emphasis": {
+      "objective": [
+        0,
+        1
+      ],
+      "variable": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  {
+    "method": "iFairy",
+    "cite": "ifairy2025",
+    "targets": "W/A",
+    "transf": "-",
+    "granularity": "Tn/Tk",
+    "mapping": "Cplx./INT",
+    "bits": "Fixed",
+    "data": "Train.",
+    "objective": "Model",
+    "variable": "E/M;rule/upd.",
+    "system": "OO",
+    "group": "W/A",
+    "emphasis": {
+      "mapping": [
+        0,
+        1
+      ],
+      "system": [
+        0
+      ]
+    }
+  },
+  {
+    "method": "Quartet",
+    "cite": "quartet2025",
+    "targets": "W/A",
+    "transf": "rot.",
+    "granularity": "Gr",
+    "mapping": "FP",
+    "bits": "Fixed",
+    "data": "Train.",
+    "objective": "Wgt./Model",
+    "variable": "E/T/M;rule/upd.",
+    "system": "OO/KI",
+    "group": "W/A",
+    "emphasis": {
+      "variable": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "system": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "method": "TeLLMe",
+    "cite": "tellme2025",
+    "targets": "W/A",
+    "transf": "-",
+    "granularity": "Tn/Tk",
+    "mapping": "TER/INT",
+    "bits": "Fixed",
+    "data": "None",
+    "objective": "-",
+    "variable": "E;rule",
+    "system": "DI/OO/HS",
+    "group": "W/A",
+    "emphasis": {
+      "system": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "method": "TerEffic",
+    "cite": "tereffic2025",
+    "targets": "W/A",
+    "transf": "-",
+    "granularity": "Tn/Tk",
+    "mapping": "TER/INT",
+    "bits": "Fixed",
+    "data": "None",
+    "objective": "-",
+    "variable": "E;rule",
+    "system": "DI/OO/HS",
+    "group": "W/A",
+    "emphasis": {
+      "system": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "method": "FlexQ",
+    "cite": "flexq2026",
+    "targets": "W/A",
+    "transf": "-",
+    "granularity": "Gr",
+    "mapping": "INT/BP",
+    "bits": "S-mix",
+    "data": "None",
+    "objective": "-",
+    "variable": "E;rule",
+    "system": "DI/OO/KI",
+    "group": "W/A",
+    "emphasis": {
+      "bits": [
+        0
+      ],
+      "system": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "method": "WinQ",
+    "cite": "winq2026",
+    "targets": "W/A",
+    "transf": "-",
+    "granularity": "Ch",
+    "mapping": "INT/BIN/TER",
+    "bits": "Fixed",
+    "data": "Train.",
+    "objective": "Model",
+    "variable": "E/M;rule/upd.",
+    "system": "-",
+    "group": "W/A",
+    "emphasis": {
+      "objective": [
+        0
+      ],
+      "variable": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "paperTitle": "WinQ: Accelerating Quantization-Aware Training of Language Models Around Saddle Points",
+    "paperUrl": "https://doi.org/10.48550/arXiv.2605.17471"
+  },
+  {
+    "method": "Bit-by-Bit",
+    "cite": "bitbybit2026",
+    "targets": "W/A",
+    "transf": "split.",
+    "granularity": "Gr",
+    "mapping": "INT",
+    "bits": "Adapt.",
+    "data": "Train.",
+    "objective": "Blk.",
+    "variable": "E/T/M;rule/upd.",
+    "system": "OO/KI",
+    "group": "W/A",
+    "emphasis": {
+      "transf": [
+        0
+      ],
+      "bits": [
+        0
+      ],
+      "variable": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "system": [
+        0,
+        1
+      ]
+    },
+    "paperTitle": "Bit-by-Bit: Progressive QAT Strategy with Outlier Channel Splitting for Stable Low-Bit LLMs",
+    "paperUrl": "https://doi.org/10.18653/V1/2026.ACL-LONG.1020"
+  },
+  {
+    "method": "Quartet II",
+    "cite": "quartetii2026",
+    "targets": "W/A",
+    "transf": "rot.",
+    "granularity": "Gr",
+    "mapping": "FP",
+    "bits": "Fixed",
+    "data": "Train.",
+    "objective": "Wgt./Model",
+    "variable": "E/T/M;rule/search/upd.",
+    "system": "OO/KI",
+    "group": "W/A",
+    "emphasis": {
+      "variable": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "system": [
+        0,
+        1
+      ]
+    },
+    "paperTitle": "Quartet II: Accurate LLM Pre-Training in NVFP4 by Improved Unbiased Gradient Estimation",
+    "paperUrl": "https://doi.org/10.48550/arXiv.2601.22813"
+  },
+  {
+    "method": "RoMeo",
+    "cite": "romeo2026",
+    "targets": "W/A",
+    "transf": "rot.",
+    "granularity": "Ch/Tk",
+    "mapping": "INT",
+    "bits": "S-mix",
+    "data": "None",
+    "objective": "-",
+    "variable": "E/T;rule",
+    "system": "DI/OO/KI",
+    "group": "W/A",
+    "emphasis": {
+      "transf": [
+        0
+      ],
+      "bits": [
+        0
+      ],
+      "system": [
+        0,
+        1,
+        2
+      ]
+    },
+    "paperTitle": "RoMeo: Mitigating Dual-dimensional Outliers with Rotated Mixed Precision Quantization",
+    "paperUrl": "https://doi.org/10.1145/3774934.3786419"
+  },
+  {
+    "method": "RUQuant",
+    "cite": "ruquant2026",
+    "targets": "W/A",
+    "transf": "sc./rot.",
+    "granularity": "Ch/Tk",
+    "mapping": "INT",
+    "bits": "Fixed",
+    "data": "Calib.",
+    "objective": "-",
+    "variable": "E/T;rule",
+    "system": "-",
+    "group": "W/A",
+    "emphasis": {
+      "transf": [
+        0,
+        1
+      ],
+      "variable": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "method": "SERQ",
+    "cite": "serq2026",
+    "targets": "W/A",
+    "transf": "sc./rot./br.",
+    "granularity": "Gr",
+    "mapping": "INT/FP",
+    "bits": "Fixed",
+    "data": "Calib.",
+    "objective": "Lin.",
+    "variable": "E/T;rule/upd.",
+    "system": "OO",
+    "group": "W/A",
+    "emphasis": {
+      "transf": [
+        0,
+        1,
+        2
+      ],
+      "system": [
+        0
+      ]
+    }
+  },
+  {
+    "method": "SliderQuant",
+    "cite": "sliderquant2026",
+    "targets": "W/A",
+    "transf": "sc.",
+    "granularity": "Ch/Tk/Gr",
+    "mapping": "INT",
+    "bits": "Fixed",
+    "data": "Calib.",
+    "objective": "Blk.",
+    "variable": "E/T/M;rule/upd.",
+    "system": "OO",
+    "group": "W/A",
+    "emphasis": {
+      "objective": [
+        0
+      ],
+      "variable": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  {
+    "method": "Atom",
+    "cite": "atom2023",
+    "targets": "W/A/KV",
+    "transf": "rot.",
+    "granularity": "Gr",
+    "mapping": "INT",
+    "bits": "S-mix",
+    "data": "Calib.",
+    "objective": "Lin.",
+    "variable": "E/T;rule/search/upd.",
+    "system": "DI/OO/KI",
+    "group": "W/A/KV",
+    "emphasis": {
+      "transf": [
+        0
+      ],
+      "bits": [
+        0
+      ],
+      "system": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "method": "LLM-QAT",
+    "cite": "llmqat2023",
+    "targets": "W/A/KV",
+    "transf": "-",
+    "granularity": "Ch/Tk",
+    "mapping": "INT",
+    "bits": "Fixed",
+    "data": "Train.",
+    "objective": "Model",
+    "variable": "E/M;rule/upd.",
+    "system": "-",
+    "group": "W/A/KV",
+    "emphasis": {
+      "targets": [
+        0,
+        1,
+        2
+      ],
+      "objective": [
+        0
+      ],
+      "variable": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  {
+    "method": "OmniQuant",
+    "cite": "omniquant2023",
+    "targets": "W/A/KV",
+    "transf": "sc./aff.",
+    "granularity": "Gr/Ch/Tk",
+    "mapping": "INT",
+    "bits": "Fixed",
+    "data": "Calib.",
+    "objective": "Blk.",
+    "variable": "E/T;rule/upd.",
+    "system": "OO",
+    "group": "W/A/KV",
+    "emphasis": {
+      "transf": [
+        0,
+        1
+      ],
+      "objective": [
+        0
+      ],
+      "variable": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  {
+    "method": "RPTQ",
+    "cite": "rptq2023",
+    "targets": "W/A/KV",
+    "transf": "rot.",
+    "granularity": "Gr",
+    "mapping": "INT",
+    "bits": "S-mix",
+    "data": "Calib.",
+    "objective": "Lin.",
+    "variable": "E/T;rule/upd.",
+    "system": "OO",
+    "group": "W/A/KV",
+    "emphasis": {
+      "transf": [
+        0
+      ],
+      "granularity": [
+        0
+      ],
+      "system": [
+        0
+      ]
+    }
+  },
+  {
+    "method": "LR-QAT",
+    "cite": "lrqat2024",
+    "targets": "W/A/KV",
+    "transf": "-",
+    "granularity": "Ch/Gr/Tk",
+    "mapping": "INT",
+    "bits": "Fixed",
+    "data": "Train.",
+    "objective": "Wgt./Model",
+    "variable": "E/M;rule/search/upd.",
+    "system": "OO",
+    "group": "W/A/KV",
+    "emphasis": {
+      "variable": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "system": [
+        0
+      ]
+    }
+  },
+  {
+    "method": "PrefixQuant",
+    "cite": "prefixquant2024",
+    "targets": "W/A/KV",
+    "transf": "rot.",
+    "granularity": "Tn/Ch/Gr",
+    "mapping": "INT",
+    "bits": "Fixed",
+    "data": "Calib.",
+    "objective": "Lin./Blk.",
+    "variable": "E/T/M;rule/search/upd.",
+    "system": "OO",
+    "group": "W/A/KV",
+    "emphasis": {
+      "variable": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "system": [
+        0
+      ]
+    }
+  },
+  {
+    "method": "QServe",
+    "cite": "qserve2024",
+    "targets": "W/A/KV",
+    "transf": "sc./rot.",
+    "granularity": "Ch/Tk/Gr",
+    "mapping": "INT",
+    "bits": "Fixed",
+    "data": "Calib.",
+    "objective": "Lin./Blk.",
+    "variable": "E/T;rule/search",
+    "system": "DI/OO/KI",
+    "group": "W/A/KV",
+    "emphasis": {
+      "transf": [
+        0,
+        1
+      ],
+      "variable": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "system": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "method": "QuaRot",
+    "cite": "quarot2024",
+    "targets": "W/A/KV",
+    "transf": "rot.",
+    "granularity": "Ch/Tk/Gr",
+    "mapping": "INT",
+    "bits": "Fixed",
+    "data": "Calib.",
+    "objective": "Wgt./Lin.",
+    "variable": "E/T;rule/search/upd.",
+    "system": "OO/KI",
+    "group": "W/A/KV",
+    "emphasis": {
+      "targets": [
+        0,
+        1,
+        2
+      ],
+      "transf": [
+        0
+      ],
+      "system": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "method": "SpinQuant",
+    "cite": "spinquant2024",
+    "targets": "W/A/KV",
+    "transf": "sc./rot.",
+    "granularity": "Ch/Tk",
+    "mapping": "INT",
+    "bits": "Fixed",
+    "data": "Calib.",
+    "objective": "Wgt./Lin./Model",
+    "variable": "E/T;rule/search/upd.",
+    "system": "OO",
+    "group": "W/A/KV",
+    "emphasis": {
+      "transf": [
+        0,
+        1
+      ],
+      "objective": [
+        0,
+        1,
+        2
+      ],
+      "variable": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  {
+    "method": "BASE-Q",
+    "cite": "baseq2025",
+    "targets": "W/A/KV",
+    "transf": "sc./aff./rot.",
+    "granularity": "Ch/Tk/Gr",
+    "mapping": "INT",
+    "bits": "Fixed",
+    "data": "Calib.",
+    "objective": "Lin./Blk.",
+    "variable": "E/T;rule/upd.",
+    "system": "OO/KI",
+    "group": "W/A/KV",
+    "emphasis": {
+      "transf": [
+        0,
+        1,
+        2
+      ],
+      "objective": [
+        0,
+        1
+      ],
+      "variable": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  {
+    "method": "BlockDialect",
+    "cite": "blockdialect2025",
+    "targets": "W/A/KV",
+    "transf": "-",
+    "granularity": "Gr",
+    "mapping": "SCB",
+    "bits": "Fixed",
+    "data": "None",
+    "objective": "Wgt.",
+    "variable": "E;rule/search",
+    "system": "OO/HS",
+    "group": "W/A/KV",
+    "emphasis": {
+      "granularity": [
+        0
+      ],
+      "mapping": [
+        0
+      ],
+      "variable": [
+        0,
+        1,
+        2
+      ],
+      "system": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "method": "DartQuant",
+    "cite": "dartquant2025",
+    "targets": "W/A/KV",
+    "transf": "sc./rot.",
+    "granularity": "Tk/Gr",
+    "mapping": "INT",
+    "bits": "Fixed",
+    "data": "Calib.",
+    "objective": "Wgt./Lin.",
+    "variable": "E/T;rule/search/upd.",
+    "system": "OO",
+    "group": "W/A/KV",
+    "emphasis": {
+      "transf": [
+        0,
+        1
+      ],
+      "variable": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  {
+    "method": "DFRot",
+    "cite": "dfrot2025",
+    "targets": "W/A/KV",
+    "transf": "rot.",
+    "granularity": "Ch/Tk/Gr",
+    "mapping": "INT",
+    "bits": "Fixed",
+    "data": "Calib.",
+    "objective": "Wgt./Lin.",
+    "variable": "E/T;rule/search/upd.",
+    "system": "OO",
+    "group": "W/A/KV",
+    "emphasis": {
+      "transf": [
+        0
+      ],
+      "variable": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  {
+    "method": "OSTQuant",
+    "cite": "ostquant2025",
+    "targets": "W/A/KV",
+    "transf": "sc./rot.",
+    "granularity": "Ch/Tk/Gr",
+    "mapping": "INT",
+    "bits": "Fixed",
+    "data": "Calib.",
+    "objective": "Wgt./Lin./Model",
+    "variable": "E/T;rule/search/upd.",
+    "system": "OO",
+    "group": "W/A/KV",
+    "emphasis": {
+      "transf": [
+        0,
+        1
+      ],
+      "objective": [
+        0,
+        1,
+        2
+      ],
+      "variable": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  {
+    "method": "ResComp",
+    "cite": "rescomp2026",
+    "targets": "W/A/KV",
+    "transf": "rot.",
+    "granularity": "Gr/Tk",
+    "mapping": "INT",
+    "bits": "Fixed",
+    "data": "Calib.",
+    "objective": "Wgt./Lin.",
+    "variable": "E/T;rule/search/upd.",
+    "system": "-",
+    "group": "W/A/KV",
+    "emphasis": {
+      "objective": [
+        1
+      ],
+      "variable": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "paperTitle": "Rethinking Residual Errors in Compensation-based LLM Quantization",
+    "paperUrl": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/087b346ca4d6dd6fcd0663ff6c9a6b69-Abstract-Conference.html"
+  },
+  {
+    "method": "ResQ",
+    "cite": "resq2025",
+    "targets": "W/A/KV",
+    "transf": "rot./br.",
+    "granularity": "Ch/Tk/Gr",
+    "mapping": "INT",
+    "bits": "S-mix",
+    "data": "Calib.",
+    "objective": "Lin.",
+    "variable": "E/T;rule/upd.",
+    "system": "OO/KI",
+    "group": "W/A/KV",
+    "emphasis": {
+      "transf": [
+        0,
+        1
+      ],
+      "bits": [
+        0
+      ],
+      "system": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "method": "VitaLLM",
+    "cite": "vitallm2026",
+    "targets": "W/A/KV",
+    "transf": "-",
+    "granularity": "Tn/Tk",
+    "mapping": "TER/INT/Log",
+    "bits": "Fixed",
+    "data": "Calib.",
+    "objective": "-",
+    "variable": "E;rule",
+    "system": "DI/OO/HS",
+    "group": "W/A/KV",
+    "emphasis": {
+      "mapping": [
+        0,
+        1,
+        2
+      ],
+      "system": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "method": "KVmix",
+    "cite": "kvmix2025",
+    "targets": "KV",
+    "transf": "-",
+    "granularity": "Ch/Tk/Gr",
+    "mapping": "INT",
+    "bits": "Adapt.",
+    "data": "Calib.",
+    "objective": "Model",
+    "variable": "E;rule",
+    "system": "DI/OO/KI",
+    "group": "KV",
+    "emphasis": {
+      "bits": [
+        0
+      ],
+      "objective": [
+        0
+      ],
+      "system": [
+        0,
+        1,
+        2
+      ]
+    },
+    "paperTitle": "KVmix: Gradient-Based Layer Importance-Aware Mixed-Precision Quantization for KV Cache",
+    "paperUrl": "https://doi.org/10.1609/aaai.v40i37.40422"
+  },
+  {
+    "method": "GEAR",
+    "cite": "gear2024",
+    "targets": "KV",
+    "transf": "br.",
+    "granularity": "Ch/Tk/Gr",
+    "mapping": "INT",
+    "bits": "U-mix",
+    "data": "None",
+    "objective": "-",
+    "variable": "E/T;rule/upd.",
+    "system": "DI/OO/KI",
+    "group": "KV",
+    "emphasis": {
+      "transf": [
+        0
+      ],
+      "system": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "method": "KIVI",
+    "cite": "kivi2024",
+    "targets": "KV",
+    "transf": "-",
+    "granularity": "Ch/Tk/Gr",
+    "mapping": "INT",
+    "bits": "S-mix",
+    "data": "None",
+    "objective": "-",
+    "variable": "E;rule",
+    "system": "DI/OO/KI",
+    "group": "KV",
+    "emphasis": {
+      "granularity": [
+        0,
+        1,
+        2
+      ],
+      "system": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "method": "KVQuant",
+    "cite": "kvquant2024",
+    "targets": "KV",
+    "transf": "-",
+    "granularity": "Ch/Tk",
+    "mapping": "SCB",
+    "bits": "U-mix",
+    "data": "Calib.",
+    "objective": "-",
+    "variable": "E;rule/upd.",
+    "system": "DI/OO/KI",
+    "group": "KV",
+    "emphasis": {
+      "granularity": [
+        0,
+        1
+      ],
+      "mapping": [
+        0
+      ],
+      "bits": [
+        0
+      ],
+      "system": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "method": "MiKV",
+    "cite": "mikv2024",
+    "targets": "KV",
+    "transf": "sc.",
+    "granularity": "Tk/Gr",
+    "mapping": "INT",
+    "bits": "Adapt.",
+    "data": "None",
+    "objective": "-",
+    "variable": "E/T;rule",
+    "system": "OO",
+    "group": "KV",
+    "emphasis": {
+      "transf": [
+        0
+      ],
+      "bits": [
+        0
+      ]
+    }
+  },
+  {
+    "method": "ZipCache",
+    "cite": "zipcache2024",
+    "targets": "KV",
+    "transf": "sc.",
+    "granularity": "Ch/Tk",
+    "mapping": "INT",
+    "bits": "Adapt.",
+    "data": "None",
+    "objective": "-",
+    "variable": "E/T;rule",
+    "system": "DI/OO",
+    "group": "KV",
+    "emphasis": {
+      "granularity": [
+        0,
+        1
+      ],
+      "bits": [
+        0
+      ],
+      "system": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "method": "QJL",
+    "cite": "qjl2025",
+    "targets": "KV",
+    "transf": "br.",
+    "granularity": "Tk/Gr",
+    "mapping": "BIN/INT",
+    "bits": "S-mix",
+    "data": "None",
+    "objective": "-",
+    "variable": "E/T;rule",
+    "system": "OO/KI",
+    "group": "KV",
+    "emphasis": {
+      "mapping": [
+        0,
+        1
+      ],
+      "variable": [
+        0,
+        1,
+        2
+      ],
+      "system": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "method": "TurboQuant",
+    "cite": "turboquant2025",
+    "targets": "KV",
+    "transf": "rot./br.",
+    "granularity": "Tk/Gr",
+    "mapping": "SCB/BIN",
+    "bits": "S-mix",
+    "data": "None",
+    "objective": "-",
+    "variable": "E/T;rule/upd.",
+    "system": "-",
+    "group": "KV",
+    "emphasis": {
+      "transf": [
+        0,
+        1
+      ],
+      "mapping": [
+        0,
+        1
+      ]
+    },
+    "paperTitle": "TurboQuant: Online Vector Quantization with Near-optimal Distortion Rate",
+    "paperUrl": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/5c802ef38ab6e366c2ea06eee554c088-Abstract-Conference.html"
+  },
+  {
+    "method": "SAW-INT4",
+    "cite": "sawint42026",
+    "targets": "KV",
+    "transf": "rot.",
+    "granularity": "Tk/Gr",
+    "mapping": "INT",
+    "bits": "Fixed",
+    "data": "None",
+    "objective": "-",
+    "variable": "E/T;rule",
+    "system": "DI/OO/KI",
+    "group": "KV",
+    "emphasis": {
+      "transf": [
+        0
+      ],
+      "system": [
+        0,
+        1,
+        2
+      ]
+    }
+  }
+]

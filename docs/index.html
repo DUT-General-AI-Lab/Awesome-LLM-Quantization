@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A Survey of Large Language Model Quantization: Representation, Optimization, System, Evaluation, Application and Frontier.">
+  <title>A Survey of Large Language Model Quantization</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Sora:wght@500;600;700&display=optional" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css?v=author-note-motion">
+  <script src="./app.js?v=author-note-motion" defer></script>
+  <script src="./awq-explorer.js?v=rail-typing-20261129" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="topnav">
+    <div class="topnav-inner">
+      <a class="brand" href="#main">
+        <img src="./assets/dlut-emblem.png" alt="" width="28" height="28">
+        <span class="brand-full">Dalian University of Technology</span>
+        <span class="brand-short">DUT<span class="dot">.</span>Survey</span>
+      </a>
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="#framework">Framework</a>
+        <a href="#trends">Trends</a>
+        <a href="#representation">Representation</a>
+        <a href="#optimization">Optimization</a>
+        <a href="#system">System</a>
+        <a href="#evaluation">Evaluation</a>
+        <a href="#methods">Methods</a>
+        <a href="#bibtex">Cite</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-btn" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">
+          <svg class="ico-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="ico-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 14.5A8.5 8.5 0 1 1 9.5 3a7 7 0 0 0 11.5 11.5z"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-nav" id="mobileNav" hidden>
+    <a href="#framework">Framework</a>
+    <a href="#trends">Trends</a>
+    <a href="#representation">Representation</a>
+    <a href="#optimization">Optimization</a>
+    <a href="#system">System</a>
+    <a href="#evaluation">Evaluation</a>
+    <a href="#methods">Methods</a>
+    <a href="#bibtex">Cite</a>
+  </div>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-pointer" aria-hidden="true"></div>
+      <div class="container hero-center">
+        <p class="eyebrow">Survey</p>
+        <h1 id="title">
+          <span class="title-main">A Survey of Large Language Model <span class="accent">Quantization</span></span>
+          <span class="title-sub">Representation, Optimization, System, Evaluation, Application and Frontier</span>
+        </h1>
+        <p class="authors">
+          <span class="author-with-note"><button type="button" class="author-trigger" aria-describedby="author-note-1">Haotian Gao<sup aria-hidden="true">*</sup></button><span class="author-note" id="author-note-1" role="tooltip">Equal Contributor</span></span>,
+          <span class="author-with-note"><button type="button" class="author-trigger" aria-describedby="author-note-2">Feng Zhang<sup aria-hidden="true">*</sup></button><span class="author-note" id="author-note-2" role="tooltip">Equal Contributor</span></span>,
+          <span class="author-with-note"><button type="button" class="author-trigger" aria-describedby="author-note-3">Changya Li<sup aria-hidden="true">*</sup></button><span class="author-note" id="author-note-3" role="tooltip">Equal Contributor</span></span>,
+          Guanghua Yu, Yutong Tian,<br>
+          Xiaotong Zhang, Hong Yu, <span class="author-with-note"><button type="button" class="author-trigger" aria-describedby="author-note-4">Han Liu<sup aria-hidden="true">†</sup></button><span class="author-note" id="author-note-4" role="tooltip">Corresponding author</span></span>
+        </p>
+        <p class="author-meta">Dalian University of Technology, Dalian, China</p>
+        <div class="cta-row" aria-label="Paper links">
+          <a class="btn btn-ghost" aria-disabled="true" title="arXiv link coming soon">
+            <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M7 3.8h7.2L19 8.6V20.2a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.8a1 1 0 0 1 1-1Z"/><path d="M14 3.8v4.8h4.8"/><path d="M9 12.2h6M9 15.4h6M9 18.5h3.8" stroke-linecap="round"/></svg>
+            <span>arXiv</span>
+          </a>
+          <a class="btn btn-ghost" aria-disabled="true" title="GitHub link coming soon">
+            <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.2c-5.4 0-9.8 4.4-9.8 9.8 0 4.3 2.8 8 6.7 9.3.5.1.7-.2.7-.5v-1.8c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.2-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.7.7 1.1 1.6 1.1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5 3.9-1.3 6.7-5 6.7-9.3 0-5.4-4.4-9.8-9.8-9.8Z"/></svg>
+            <span>GitHub</span>
+          </a>
+          <a class="btn btn-ghost" href="#bibtex" title="Jump to BibTeX">
+            <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M10.2 7.5H6.8c-.7 0-1.3.6-1.3 1.3v3.2c0 .7.6 1.3 1.3 1.3h2.1v.6c0 1.5-.8 2.7-2.3 3.4-.3.1-.4.5-.2.8l.3.5c.2.3.5.3.8.2 2.6-1.1 4-3.1 4-5.7V8.8c0-.7-.6-1.3-1.3-1.3Zm7.7 0h-3.4c-.7 0-1.3.6-1.3 1.3v3.2c0 .7.6 1.3 1.3 1.3h2.1v.6c0 1.5-.8 2.7-2.3 3.4-.3.1-.4.5-.2.8l.3.5c.2.3.5.3.8.2 2.6-1.1 4-3.1 4-5.7V8.8c0-.7-.6-1.3-1.3-1.3Z"/></svg>
+            <span>BibTeX</span>
+          </a>
+        </div>
+      </div>
+      <aside class="awq-example" id="hero-awq-title" aria-label="AWQ through our framework">
+        <awq-design-explorer></awq-design-explorer>
+      </aside>
+    </section>
+
+    <section id="framework" aria-labelledby="framework-title">
+      <div class="container">
+        <div class="section-intro" data-reveal>
+          <p class="section-kicker">Framework</p>
+          <h2 id="framework-title">The quantization landscape: Representation, Optimization, and System</h2>
+        </div>
+
+        <div class="diagram-shell" data-reveal>
+          <figure class="figure framework-figure">
+            <div class="framework-frame">
+              <div class="framework-map" id="framework-map">
+                <img src="./assets/landscape.png?v=20261129" data-dark-src="./assets/landscape-dark.png?v=dark-contrast" alt="The three design perspectives connect numerical representation, optimization, and system realization." width="2300" height="1451" loading="lazy" decoding="async">
+                <div class="framework-region region-representation" data-region="representation"></div>
+                <div class="framework-region region-optimization" data-region="optimization"></div>
+                <div class="framework-region region-system" data-region="system"></div>
+              </div>
+            </div>
+          </figure>
+          <ol class="interact-points framework-points">
+            <li><button type="button" data-highlight="representation" aria-controls="framework-map" aria-pressed="false"><span class="point-number" aria-hidden="true">01</span><strong>Representation</strong><span class="point-description">Choose what to quantize and how to encode it.</span></button></li>
+            <li><button type="button" data-highlight="optimization" aria-controls="framework-map" aria-pressed="false"><span class="point-number" aria-hidden="true">02</span><strong>Optimization</strong><span class="point-description">Fit the quantization configuration to preserve model quality.</span></button></li>
+            <li><button type="button" data-highlight="system" aria-controls="framework-map" aria-pressed="false"><span class="point-number" aria-hidden="true">03</span><strong>System</strong><span class="point-description">Map packed formats to operators, kernels, and hardware.</span></button></li>
+          </ol>
+        </div>
+
+        <div id="citations" role="region" aria-labelledby="citations-title" data-reveal>
+          <div class="citation-header">
+            <div class="citation-heading">
+              <div>
+                <h3 id="citations-title">Quantization Citation Network</h3>
+                <p id="citation-status" role="status">Loading citation data…</p>
+              </div>
+            </div>
+            <div class="citation-cohorts" id="citation-cohorts" aria-label="Publication year colors"></div>
+            <div class="citation-action-row">
+              <div class="citation-view-controls" role="group" aria-label="Graph view">
+                <button type="button" id="citation-zoom-out" aria-label="Zoom out">−</button>
+                <output id="citation-zoom-level" aria-label="Zoom level">150%</output>
+                <button type="button" id="citation-zoom-in" aria-label="Zoom in">+</button>
+                <button type="button" id="citation-reset"><span aria-hidden="true">⟲</span> Reset view</button>
+                <button type="button" id="citation-overview">Full view</button>
+              </div>
+              <div class="citation-search" id="citation-search-panel">
+                <label class="citation-search-field" for="citation-query">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4" stroke-linecap="round"/></svg>
+                  <input id="citation-query" type="search" placeholder="Search by title, year, or venue" aria-label="Search papers by title, year, or venue" autocomplete="off" aria-controls="citation-search-results">
+                </label>
+                <div class="citation-search-body" id="citation-search-dropdown" hidden>
+                  <p id="citation-search-status" role="status"></p>
+                  <ul id="citation-search-results"></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="citation-explorer" hidden>
+            <div class="citation-layout">
+              <div class="citation-chart">
+                <div class="citation-scroll" tabindex="0" role="region" aria-label="Scrollable citation graph">
+                  <svg id="citation-graph" role="group" aria-label="Full citation network"></svg>
+                  <div class="citation-tooltip" id="citation-tooltip" role="tooltip" hidden>
+                    <strong id="citation-tooltip-title"></strong>
+                    <span id="citation-tooltip-venue"></span>
+                    <span id="citation-tooltip-count"></span>
+                  </div>
+                </div>
+              </div>
+              <aside class="citation-detail" aria-labelledby="citation-paper-title" hidden>
+                <div aria-live="polite">
+                  <h4 id="citation-paper-title"></h4>
+                  <p id="citation-venue"></p>
+                  <div class="citation-total"><span class="citation-quote" aria-hidden="true">❝</span><strong id="citation-count"></strong><span id="citation-count-label"></span></div>
+                  <p id="citation-count-source"></p>
+                </div>
+                <a id="citation-paper-link">Read paper <span aria-hidden="true">↗</span></a>
+                <div class="citation-metrics" role="group" aria-label="Citations within this network">
+                  <button type="button" id="citation-references-label" aria-expanded="false" aria-controls="citation-references">
+                    <strong id="citation-out-total"></strong>
+                    <span>References <span class="citation-metric-arrow" aria-hidden="true"></span></span>
+                  </button>
+                  <button type="button" id="citation-cited-by-label" aria-expanded="false" aria-controls="citation-cited-by">
+                    <strong id="citation-in-total"></strong>
+                    <span>Cited by <span class="citation-metric-arrow" aria-hidden="true"></span></span>
+                  </button>
+                </div>
+                <ul id="citation-references" aria-labelledby="citation-references-label" hidden></ul>
+                <ul id="citation-cited-by" aria-labelledby="citation-cited-by-label" hidden></ul>
+              </aside>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="trends" class="alt" aria-labelledby="trends-title">
+      <div class="container">
+        <div class="section-intro" data-reveal>
+          <p class="section-kicker">Trends</p>
+          <h2 id="trends-title">Models keep getting larger, and deployment is getting harder</h2>
+        </div>
+
+        <div class="diagram-group scaling-group" data-reveal>
+          <figure class="figure">
+            <div class="framework-frame">
+              <div class="diagram-map" id="scaling-map">
+                <img src="./assets/scaling.png?v=20261129" data-dark-src="./assets/scaling-dark.png?v=dark-contrast" alt="As models grow larger, lower-precision quantization reduces memory and makes deployment more practical." width="2300" height="1100" loading="lazy" decoding="async">
+              </div>
+            </div>
+          </figure>
+        </div>
+
+        <div class="diagram-group timeline-group" data-reveal>
+          <h3 class="diagram-heading timeline-heading">Evolution of quantization methods</h3>
+          <figure class="figure">
+            <div class="framework-frame">
+              <div class="diagram-map" id="timeline-map">
+                <img src="./assets/timeline.png?v=20261129" data-dark-src="./assets/timeline-dark.png?v=dark-contrast" alt="Timeline of representative LLM quantization methods with method names, years, institutions, and design levels." width="2300" height="1834" loading="lazy" decoding="async">
+              </div>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="representation" aria-labelledby="representation-title">
+      <div class="container">
+        <div class="section-intro" data-reveal>
+          <p class="section-kicker">Representation</p>
+          <h2 id="representation-title">Encoding in low precision</h2>
+        </div>
+        <div class="diagram-group perspective-group" data-reveal>
+          <figure class="figure">
+            <div class="framework-frame">
+              <div class="diagram-map" id="representation-map">
+                <img src="./assets/representation.png?v=20261129" data-dark-src="./assets/representation-dark.png?v=dark-contrast" alt="Quantization targets, transformations, granularity, mapping, and bit width." width="2300" height="1361" loading="lazy" decoding="async">
+                <span class="diagram-zone" data-region="targets" style="--x:0.38%; --y:14.58%; --w:24.00%; --h:48.60%" aria-hidden="true"></span>
+                <span class="diagram-zone" data-region="transformations" style="--x:24.88%; --y:14.58%; --w:74.88%; --h:48.60%" aria-hidden="true"></span>
+                <span class="diagram-zone" data-region="granularity" style="--x:0.38%; --y:64.24%; --w:16.50%; --h:35.29%" aria-hidden="true"></span>
+                <span class="diagram-zone" data-region="mapping" style="--x:17.25%; --y:64.24%; --w:54.38%; --h:35.29%" aria-hidden="true"></span>
+                <span class="diagram-zone" data-region="bit-width" style="--x:71.88%; --y:64.24%; --w:27.88%; --h:35.29%" aria-hidden="true"></span>
+              </div>
+            </div>
+          </figure>
+          <ol class="interact-points framework-points equal-points">
+            <li><button type="button" data-highlight="targets" aria-controls="representation-map" aria-pressed="false"><span class="point-number" aria-hidden="true">01</span><strong>Targets</strong><span class="point-description">Choose which tensors to quantize: weights, activations, or KV cache.</span></button></li>
+            <li><button type="button" data-highlight="transformations" aria-controls="representation-map" aria-pressed="false"><span class="point-number" aria-hidden="true">02</span><strong>Transformations</strong><span class="point-description">Reshape value distributions first to reduce the impact of outliers.</span></button></li>
+            <li><button type="button" data-highlight="granularity" aria-controls="representation-map" aria-pressed="false"><span class="point-number" aria-hidden="true">03</span><strong>Granularity</strong><span class="point-description">Decide which values share scales, zero points, or other parameters.</span></button></li>
+            <li><button type="button" data-highlight="mapping" aria-controls="representation-map" aria-pressed="false"><span class="point-number" aria-hidden="true">04</span><strong>Mapping</strong><span class="point-description">Define how weights are converted into quantized values or codes.</span></button></li>
+            <li><button type="button" data-highlight="bit-width" aria-controls="representation-map" aria-pressed="false"><span class="point-number" aria-hidden="true">05</span><strong>Bit Width</strong><span class="point-description">Assign fixed, mixed, or adaptive bit widths during model inference.</span></button></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="optimization" class="alt" aria-labelledby="optimization-title">
+      <div class="container">
+        <div class="section-intro" data-reveal>
+          <p class="section-kicker">Optimization</p>
+          <h2 id="optimization-title">Preserving model quality</h2>
+        </div>
+        <div class="diagram-group perspective-group" data-reveal>
+          <figure class="figure">
+            <div class="framework-frame">
+              <div class="diagram-map" id="optimization-map">
+                <img src="./assets/optimization.png?v=20261129" data-dark-src="./assets/optimization-dark.png?v=dark-contrast" alt="Data, objectives, variables, and methods shape the final quantization configuration." width="2300" height="1407" loading="lazy" decoding="async">
+                <span class="diagram-zone" data-region="data" style="--x:0.25%; --y:15.13%; --w:27.50%; --h:49.07%" aria-hidden="true"></span>
+                <span class="diagram-zone" data-region="objectives" style="--x:29.12%; --y:15.13%; --w:70.50%; --h:49.07%" aria-hidden="true"></span>
+                <span class="diagram-zone" data-region="variables-methods" style="--x:0.25%; --y:65.02%; --w:99.38%; --h:34.55%" aria-hidden="true"></span>
+              </div>
+            </div>
+          </figure>
+          <ol class="interact-points framework-points equal-points">
+            <li><button type="button" data-highlight="data" aria-controls="optimization-map" aria-pressed="false"><span class="point-number" aria-hidden="true">01</span><strong>Data</strong><span class="point-description">Use weight stats alone, calibration samples, or full training-scale data.</span></button></li>
+            <li><button type="button" data-highlight="objectives" aria-controls="optimization-map" aria-pressed="false"><span class="point-number" aria-hidden="true">02</span><strong>Objectives</strong><span class="point-description">Compare reconstruction, distillation, and task losses across the model.</span></button></li>
+            <li><button type="button" data-highlight="variables-methods" aria-controls="optimization-map" aria-pressed="false"><span class="point-number" aria-hidden="true">03</span><strong>Variables &amp; Methods</strong><span class="point-description">Choose what to tune, then solve it by rules, search, or updates.</span></button></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="system" aria-labelledby="system-title">
+      <div class="container">
+        <div class="section-intro" data-reveal>
+          <p class="section-kicker">System</p>
+          <h2 id="system-title">Realizing efficient execution</h2>
+        </div>
+        <div class="diagram-group perspective-group" data-reveal>
+          <figure class="figure">
+            <div class="framework-frame">
+              <div class="diagram-map" id="system-map">
+                <img src="./assets/system.png?v=20261129" data-dark-src="./assets/system-dark.png?v=dark-contrast" alt="Deployment integration, operators, kernels, and hardware turn compact formats into executable models." width="2300" height="1343" loading="lazy" decoding="async">
+                <span class="diagram-zone" data-region="integration" style="--x:0.15%; --y:14.25%; --w:49.83%; --h:46.77%" aria-hidden="true"></span>
+                <span class="diagram-zone" data-region="operators" style="--x:50.12%; --y:14.25%; --w:49.73%; --h:46.77%" aria-hidden="true"></span>
+                <span class="diagram-zone" data-region="kernels" style="--x:0.15%; --y:61.20%; --w:49.83%; --h:38.65%" aria-hidden="true"></span>
+                <span class="diagram-zone" data-region="hardware" style="--x:50.12%; --y:61.20%; --w:49.73%; --h:38.65%" aria-hidden="true"></span>
+              </div>
+            </div>
+          </figure>
+          <ol class="interact-points framework-points equal-points">
+            <li><button type="button" data-highlight="integration" aria-controls="system-map" aria-pressed="false"><span class="point-number" aria-hidden="true">01</span><strong>Deployment Integration</strong><span class="point-description">Link model formats and metadata to runtime scheduling and KV cache.</span></button></li>
+            <li><button type="button" data-highlight="operators" aria-controls="system-map" aria-pressed="false"><span class="point-number" aria-hidden="true">02</span><strong>Operator Optimization</strong><span class="point-description">Choose execution precision, arithmetic form, and operator composition.</span></button></li>
+            <li><button type="button" data-highlight="kernels" aria-controls="system-map" aria-pressed="false"><span class="point-number" aria-hidden="true">03</span><strong>Kernel Implementation</strong><span class="point-description">Pack data carefully and map execution onto memory and compute units.</span></button></li>
+            <li><button type="button" data-highlight="hardware" aria-controls="system-map" aria-pressed="false"><span class="point-number" aria-hidden="true">04</span><strong>Hardware Support</strong><span class="point-description">Use device features or custom hardware for low-bit model execution.</span></button></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="evaluation" class="alt" aria-labelledby="evaluation-title">
+      <div class="container">
+        <div class="section-intro" data-reveal>
+          <p class="section-kicker">Evaluation</p>
+          <h2 id="evaluation-title">Quantization results and benchmarks</h2>
+        </div>
+
+        <div class="glass console" data-reveal>
+          <div class="seg evaluation-tabs" role="tablist" aria-label="Evaluation categories">
+            <button id="evaluation-tab-2" type="button" role="tab" aria-controls="evaluation-table-2" aria-selected="true">Evaluation Metrics</button>
+            <button id="evaluation-tab-5" type="button" role="tab" aria-controls="evaluation-table-5" aria-selected="false" tabindex="-1">Benchmarks</button>
+            <button id="evaluation-tab-3" type="button" role="tab" aria-controls="evaluation-table-3" aria-selected="false" tabindex="-1">Weight-Only Quantization</button>
+            <button id="evaluation-tab-4" type="button" role="tab" aria-controls="evaluation-table-4" aria-selected="false" tabindex="-1">Weight-Activation Quantization</button>
+          </div>
+          <div id="evaluation-table-2" role="tabpanel" aria-labelledby="evaluation-tab-2">
+              <div class="table-wrap" tabindex="0" role="region" aria-labelledby="evaluation-tab-2">
+                <table class="dtable" aria-labelledby="evaluation-tab-2">
+                  <thead><tr>
+                    <th scope="col">Metric</th>
+                    <th class="num" scope="col">Unit</th>
+                    <th class="num" scope="col">Preferred direction</th>
+                  </tr></thead>
+                  <tbody>
+                    <tr class="evaluation-group"><td colspan="3">Model Quality</td></tr>
+                    <tr><td class="col-name" data-label="Metric">Perplexity (PPL)</td><td class="num" data-label="Unit">—</td><td class="num" data-label="Preferred direction">↓</td></tr>
+                    <tr><td class="col-name" data-label="Metric">Accuracy / Exact match</td><td class="num" data-label="Unit">%</td><td class="num" data-label="Preferred direction">↑</td></tr>
+                    <tr class="evaluation-group"><td colspan="3">Runtime Efficiency</td></tr>
+                    <tr><td class="col-name" data-label="Metric">Time to first token (TTFT)</td><td class="num" data-label="Unit">ms</td><td class="num" data-label="Preferred direction">↓</td></tr>
+                    <tr><td class="col-name" data-label="Metric">Time per output token (TPOT)</td><td class="num" data-label="Unit">ms/token</td><td class="num" data-label="Preferred direction">↓</td></tr>
+                    <tr><td class="col-name" data-label="Metric">Inter-token latency (ITL)</td><td class="num" data-label="Unit">ms</td><td class="num" data-label="Preferred direction">↓</td></tr>
+                    <tr><td class="col-name" data-label="Metric">End-to-end latency</td><td class="num" data-label="Unit">ms</td><td class="num" data-label="Preferred direction">↓</td></tr>
+                    <tr><td class="col-name" data-label="Metric">Token throughput</td><td class="num" data-label="Unit">tokens/s</td><td class="num" data-label="Preferred direction">↑</td></tr>
+                    <tr><td class="col-name" data-label="Metric">Request throughput</td><td class="num" data-label="Unit">requests/s</td><td class="num" data-label="Preferred direction">↑</td></tr>
+                    <tr class="evaluation-group"><td colspan="3">Resource Consumption</td></tr>
+                    <tr><td class="col-name" data-label="Metric">Weight storage</td><td class="num" data-label="Unit">bytes</td><td class="num" data-label="Preferred direction">↓</td></tr>
+                    <tr><td class="col-name" data-label="Metric">Compression ratio</td><td class="num" data-label="Unit">%</td><td class="num" data-label="Preferred direction">↑</td></tr>
+                    <tr><td class="col-name" data-label="Metric">Effective bits/weight</td><td class="num" data-label="Unit">bits/weight</td><td class="num" data-label="Preferred direction">↓</td></tr>
+                    <tr><td class="col-name" data-label="Metric">Peak inference memory</td><td class="num" data-label="Unit">bytes</td><td class="num" data-label="Preferred direction">↓</td></tr>
+                    <tr><td class="col-name" data-label="Metric">KV-cache memory</td><td class="num" data-label="Unit">bytes</td><td class="num" data-label="Preferred direction">↓</td></tr>
+                    <tr><td class="col-name" data-label="Metric">Quantization time</td><td class="num" data-label="Unit">s</td><td class="num" data-label="Preferred direction">↓</td></tr>
+                    <tr><td class="col-name" data-label="Metric">Peak preparation memory</td><td class="num" data-label="Unit">bytes</td><td class="num" data-label="Preferred direction">↓</td></tr>
+                  </tbody>
+                </table>
+              </div>
+          </div>
+          <div id="evaluation-table-3" role="tabpanel" aria-labelledby="evaluation-tab-3" hidden>
+              <h3 class="evaluation-table-title">WikiText-2 Perplexity</h3>
+              <div class="seg" id="benchTabs" role="tablist" aria-label="Precision groups">
+                <button type="button" role="tab" aria-selected="true" data-bits="all">All <span class="cnt" data-bcnt="all">0</span></button>
+                <button type="button" role="tab" aria-selected="false" data-bits="4">≈4-bit <span class="cnt" data-bcnt="4">0</span></button>
+                <button type="button" role="tab" aria-selected="false" data-bits="3">≈3-bit <span class="cnt" data-bcnt="3">0</span></button>
+                <button type="button" role="tab" aria-selected="false" data-bits="2">≈2-bit <span class="cnt" data-bcnt="2">0</span></button>
+              </div>
+
+              <div class="toolbar">
+                <label class="search">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                  <input id="benchSearch" type="search" placeholder="Search methods…" autocomplete="off" aria-label="Search benchmark rows">
+                </label>
+              </div>
+
+              <p class="result-meta" id="benchMeta">Showing 0 rows</p>
+              <div class="table-wrap" id="benchPanel" tabindex="0" role="region" aria-label="Weight-only perplexity table">
+                <table class="dtable" id="benchTable">
+                  <thead>
+                    <tr>
+                      <th class="sortable" data-key="method" aria-sort="none">Method <span class="caret">↕</span></th>
+                      <th class="sortable num" data-key="bits" aria-sort="none">Avg. bits <span class="caret">↕</span></th>
+                      <th class="num">1-7B</th><th class="num">1-13B</th><th class="num">1-30B</th><th class="num">1-65B</th>
+                      <th class="num">2-7B</th><th class="num">2-13B</th><th class="num">2-70B</th>
+                      <th class="num">3-8B</th><th class="num">3-70B</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <div class="empty" id="benchEmpty">No rows match the current filters.</div>
+              <p class="note">Weight-Only Quantization on WikiText-2. Columns are Llama 1/2/3 model sizes. Baseline FP16 remains visible in every precision tab for comparison.</p>
+          </div>
+          <div id="evaluation-table-4" role="tabpanel" aria-labelledby="evaluation-tab-4" hidden>
+              <h3 class="evaluation-table-title">WikiText-2 Perplexity</h3>
+              <div class="seg" id="activationPrecision" role="tablist" aria-label="Weight–activation precision">
+                <button type="button" role="tab" aria-selected="false" data-activation-bits="all">All <span class="cnt" data-acnt="all">0</span></button>
+                <button type="button" role="tab" aria-selected="true" data-activation-bits="4">W4A4 <span class="cnt" data-acnt="4">0</span></button>
+                <button type="button" role="tab" aria-selected="false" data-activation-bits="6">W6A6 <span class="cnt" data-acnt="6">0</span></button>
+              </div>
+              <div class="toolbar">
+                <label class="search">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                  <input id="activationSearch" type="search" placeholder="Search methods…" autocomplete="off" aria-label="Search weight-activation rows">
+                </label>
+              </div>
+              <p class="result-meta" id="activationMeta">Showing 0 rows</p>
+              <div class="table-wrap" id="activation-results" tabindex="0" role="region" aria-labelledby="evaluation-tab-4">
+                <table class="dtable" aria-labelledby="evaluation-tab-4">
+                  <thead><tr>
+                    <th scope="col">Method</th>
+                    <th class="num" scope="col">Bit-width</th>
+                    <th class="num" scope="col">1-7B</th>
+                    <th class="num" scope="col">1-13B</th>
+                    <th class="num" scope="col">1-30B</th>
+                    <th class="num" scope="col">1-65B</th>
+                    <th class="num" scope="col">2-7B</th>
+                    <th class="num" scope="col">2-13B</th>
+                    <th class="num" scope="col">2-70B</th>
+                    <th class="num" scope="col">3-8B</th>
+                    <th class="num" scope="col">3-70B</th>
+                  </tr></thead>
+                  <tbody>
+                    <tr data-activation-baseline="true"><td class="col-name" data-label="Method">FP16/BF16</td><td class="num" data-label="Bit-width">-</td><td class="num" data-label="1-7B">5.68</td><td class="num" data-label="1-13B">5.09</td><td class="num" data-label="1-30B">4.10</td><td class="num" data-label="1-65B">3.53</td><td class="num" data-label="2-7B">5.47</td><td class="num" data-label="2-13B">4.88</td><td class="num" data-label="2-70B">3.31</td><td class="num" data-label="3-8B">6.14</td><td class="num" data-label="3-70B">2.86</td></tr>
+                    <tr data-activation-group="4"><td class="col-name" data-label="Method">SmoothQuant</td><td class="num" data-label="Bit-width">W4A4</td><td class="num" data-label="1-7B">22.62</td><td class="num" data-label="1-13B">33.98</td><td class="num" data-label="1-30B">109.85</td><td class="num" data-label="1-65B">88.89</td><td class="num" data-label="2-7B">83.12</td><td class="num" data-label="2-13B">29.82</td><td class="num" data-label="2-70B">26.01</td><td class="num" data-label="3-8B">2.0e2</td><td class="num" data-label="3-70B">9.60</td></tr>
+                    <tr data-activation-group="4"><td class="col-name" data-label="Method">OmniQuant</td><td class="num" data-label="Bit-width">W4A4</td><td class="num" data-label="1-7B">11.26</td><td class="num" data-label="1-13B">10.87</td><td class="num" data-label="1-30B">10.33</td><td class="num" data-label="1-65B">9.17</td><td class="num" data-label="2-7B">14.26</td><td class="num" data-label="2-13B">12.30</td><td class="num" data-label="2-70B">11.54</td><td class="num" data-label="3-8B">1.5e2</td><td class="num" data-label="3-70B">-</td></tr>
+                    <tr data-activation-group="4"><td class="col-name" data-label="Method">AffineQuant</td><td class="num" data-label="Bit-width">W4A4</td><td class="num" data-label="1-7B">10.28</td><td class="num" data-label="1-13B">10.32</td><td class="num" data-label="1-30B">9.35</td><td class="num" data-label="1-65B">-</td><td class="num" data-label="2-7B">12.69</td><td class="num" data-label="2-13B">11.45</td><td class="num" data-label="2-70B">-</td><td class="num" data-label="3-8B">2.1e3</td><td class="num" data-label="3-70B">-</td></tr>
+                    <tr data-activation-group="4"><td class="col-name" data-label="Method">QLLM</td><td class="num" data-label="Bit-width">W4A4</td><td class="num" data-label="1-7B">9.65</td><td class="num" data-label="1-13B">8.41</td><td class="num" data-label="1-30B">8.37</td><td class="num" data-label="1-65B">6.87</td><td class="num" data-label="2-7B">11.75</td><td class="num" data-label="2-13B">9.09</td><td class="num" data-label="2-70B">7.00</td><td class="num" data-label="3-8B">-</td><td class="num" data-label="3-70B">-</td></tr>
+                    <tr data-activation-group="4"><td class="col-name" data-label="Method">Atom</td><td class="num" data-label="Bit-width">W4A4</td><td class="num" data-label="1-7B">6.16</td><td class="num" data-label="1-13B">5.46</td><td class="num" data-label="1-30B">4.54</td><td class="num" data-label="1-65B">3.89</td><td class="num" data-label="2-7B">6.03</td><td class="num" data-label="2-13B">5.27</td><td class="num" data-label="2-70B">3.68</td><td class="num" data-label="3-8B">7.57</td><td class="num" data-label="3-70B">-</td></tr>
+                    <tr data-activation-group="4"><td class="col-name" data-label="Method">DuQuant</td><td class="num" data-label="Bit-width">W4A4</td><td class="num" data-label="1-7B">6.40</td><td class="num" data-label="1-13B">5.65</td><td class="num" data-label="1-30B">4.72</td><td class="num" data-label="1-65B">4.13</td><td class="num" data-label="2-7B">6.28</td><td class="num" data-label="2-13B">5.42</td><td class="num" data-label="2-70B">3.79</td><td class="num" data-label="3-8B">8.56</td><td class="num" data-label="3-70B">4.9</td></tr>
+                    <tr data-activation-group="4"><td class="col-name" data-label="Method">RuQuant</td><td class="num" data-label="Bit-width">W4A4</td><td class="num" data-label="1-7B">6.29</td><td class="num" data-label="1-13B">5.55</td><td class="num" data-label="1-30B">4.61</td><td class="num" data-label="1-65B">-</td><td class="num" data-label="2-7B">6.17</td><td class="num" data-label="2-13B">5.35</td><td class="num" data-label="2-70B">-</td><td class="num" data-label="3-8B">8.10</td><td class="num" data-label="3-70B">-</td></tr>
+                    <tr data-activation-group="4"><td class="col-name" data-label="Method">QuaRot</td><td class="num" data-label="Bit-width">W4A4</td><td class="num" data-label="1-7B">6.06</td><td class="num" data-label="1-13B">5.40</td><td class="num" data-label="1-30B">4.44</td><td class="num" data-label="1-65B">-</td><td class="num" data-label="2-7B">6.10</td><td class="num" data-label="2-13B">5.40</td><td class="num" data-label="2-70B">3.79</td><td class="num" data-label="3-8B">8.16</td><td class="num" data-label="3-70B">6.66</td></tr>
+                    <tr data-activation-group="4"><td class="col-name" data-label="Method">PrefixQuant-O1</td><td class="num" data-label="Bit-width">W4A4(KV4)</td><td class="num" data-label="1-7B">-</td><td class="num" data-label="1-13B">-</td><td class="num" data-label="1-30B">-</td><td class="num" data-label="1-65B">-</td><td class="num" data-label="2-7B">5.93</td><td class="num" data-label="2-13B">5.24</td><td class="num" data-label="2-70B">3.62</td><td class="num" data-label="3-8B">7.26</td><td class="num" data-label="3-70B">4.16</td></tr>
+                    <tr data-activation-group="4"><td class="col-name" data-label="Method">BASE-Q</td><td class="num" data-label="Bit-width">W4A4(KV4)</td><td class="num" data-label="1-7B">-</td><td class="num" data-label="1-13B">-</td><td class="num" data-label="1-30B">-</td><td class="num" data-label="1-65B">-</td><td class="num" data-label="2-7B">5.85</td><td class="num" data-label="2-13B">5.19</td><td class="num" data-label="2-70B">3.59</td><td class="num" data-label="3-8B">7.12</td><td class="num" data-label="3-70B">4.06</td></tr>
+                    <tr data-activation-group="4"><td class="col-name" data-label="Method">OS+</td><td class="num" data-label="Bit-width">W4A4</td><td class="num" data-label="1-7B">14.17</td><td class="num" data-label="1-13B">18.95</td><td class="num" data-label="1-30B">22.61</td><td class="num" data-label="1-65B">9.33</td><td class="num" data-label="2-7B">-</td><td class="num" data-label="2-13B">-</td><td class="num" data-label="2-70B">-</td><td class="num" data-label="3-8B">-</td><td class="num" data-label="3-70B">-</td></tr>
+                    <tr data-activation-group="4"><td class="col-name" data-label="Method">FlatQuant</td><td class="num" data-label="Bit-width">W4A4</td><td class="num" data-label="1-7B">-</td><td class="num" data-label="1-13B">-</td><td class="num" data-label="1-30B">-</td><td class="num" data-label="1-65B">-</td><td class="num" data-label="2-7B">5.78</td><td class="num" data-label="2-13B">5.11</td><td class="num" data-label="2-70B">3.54</td><td class="num" data-label="3-8B">6.90</td><td class="num" data-label="3-70B">3.77</td></tr>
+                    <tr data-activation-group="4"><td class="col-name" data-label="Method">SpinQuant</td><td class="num" data-label="Bit-width">W4A4</td><td class="num" data-label="1-7B">6.12</td><td class="num" data-label="1-13B">5.39</td><td class="num" data-label="1-30B">4.55</td><td class="num" data-label="1-65B">-</td><td class="num" data-label="2-7B">5.9</td><td class="num" data-label="2-13B">5.3</td><td class="num" data-label="2-70B">3.8</td><td class="num" data-label="3-8B">7.3</td><td class="num" data-label="3-70B">5.11</td></tr>
+                    <tr data-activation-group="4"><td class="col-name" data-label="Method">QUIK-4B</td><td class="num" data-label="Bit-width">W4A4</td><td class="num" data-label="1-7B">-</td><td class="num" data-label="1-13B">-</td><td class="num" data-label="1-30B">-</td><td class="num" data-label="1-65B">-</td><td class="num" data-label="2-7B">5.84</td><td class="num" data-label="2-13B">5.28</td><td class="num" data-label="2-70B">3.74</td><td class="num" data-label="3-8B">-</td><td class="num" data-label="3-70B">-</td></tr>
+                    <tr data-activation-group="4"><td class="col-name" data-label="Method">DFRot</td><td class="num" data-label="Bit-width">W4A4</td><td class="num" data-label="1-7B">6.30</td><td class="num" data-label="1-13B">5.58</td><td class="num" data-label="1-30B">4.78</td><td class="num" data-label="1-65B">-</td><td class="num" data-label="2-7B">6.13</td><td class="num" data-label="2-13B">5.39</td><td class="num" data-label="2-70B">3.99</td><td class="num" data-label="3-8B">7.78</td><td class="num" data-label="3-70B">4.97</td></tr>
+                    <tr data-activation-group="4"><td class="col-name" data-label="Method">LRQuant</td><td class="num" data-label="Bit-width">W4A4</td><td class="num" data-label="1-7B">11.25</td><td class="num" data-label="1-13B">11.26</td><td class="num" data-label="1-30B">12.00</td><td class="num" data-label="1-65B">-</td><td class="num" data-label="2-7B">12.75</td><td class="num" data-label="2-13B">12.23</td><td class="num" data-label="2-70B">-</td><td class="num" data-label="3-8B">-</td><td class="num" data-label="3-70B">-</td></tr>
+                    <tr data-activation-group="4"><td class="col-name" data-label="Method">OSTQuant</td><td class="num" data-label="Bit-width">W4A4</td><td class="num" data-label="1-7B">6.04</td><td class="num" data-label="1-13B">5.40</td><td class="num" data-label="1-30B">4.43</td><td class="num" data-label="1-65B">-</td><td class="num" data-label="2-7B">5.60</td><td class="num" data-label="2-13B">5.14</td><td class="num" data-label="2-70B">3.57</td><td class="num" data-label="3-8B">7.24</td><td class="num" data-label="3-70B">3.97</td></tr>
+                    <tr data-activation-group="4"><td class="col-name" data-label="Method">SliderQuant</td><td class="num" data-label="Bit-width">W4A4</td><td class="num" data-label="1-7B">-</td><td class="num" data-label="1-13B">-</td><td class="num" data-label="1-30B">-</td><td class="num" data-label="1-65B">-</td><td class="num" data-label="2-7B">8.34</td><td class="num" data-label="2-13B">7.62</td><td class="num" data-label="2-70B">6.87</td><td class="num" data-label="3-8B">15.47</td><td class="num" data-label="3-70B">-</td></tr>
+                    <tr data-activation-group="4"><td class="col-name" data-label="Method">I-LLM</td><td class="num" data-label="Bit-width">W4A4</td><td class="num" data-label="1-7B">9.1</td><td class="num" data-label="1-13B">7.99</td><td class="num" data-label="1-30B">7.24</td><td class="num" data-label="1-65B">-</td><td class="num" data-label="2-7B">10.44</td><td class="num" data-label="2-13B">9.76</td><td class="num" data-label="2-70B">-</td><td class="num" data-label="3-8B">21.19</td><td class="num" data-label="3-70B">-</td></tr>
+                    <tr data-activation-group="4"><td class="col-name" data-label="Method">ZeroQAT</td><td class="num" data-label="Bit-width">W4A4</td><td class="num" data-label="1-7B">11.1</td><td class="num" data-label="1-13B">10.04</td><td class="num" data-label="1-30B">-</td><td class="num" data-label="1-65B">-</td><td class="num" data-label="2-7B">12.95</td><td class="num" data-label="2-13B">10.41</td><td class="num" data-label="2-70B">-</td><td class="num" data-label="3-8B">-</td><td class="num" data-label="3-70B">-</td></tr>
+                    <tr data-activation-group="6" hidden><td class="col-name" data-label="Method">SmoothQuant</td><td class="num" data-label="Bit-width">W6A6</td><td class="num" data-label="1-7B">6.03</td><td class="num" data-label="1-13B">5.42</td><td class="num" data-label="1-30B">4.55</td><td class="num" data-label="1-65B">3.88</td><td class="num" data-label="2-7B">6.20</td><td class="num" data-label="2-13B">5.18</td><td class="num" data-label="2-70B">3.69</td><td class="num" data-label="3-8B">7.07</td><td class="num" data-label="3-70B">-</td></tr>
+                    <tr data-activation-group="6" hidden><td class="col-name" data-label="Method">OmniQuant</td><td class="num" data-label="Bit-width">W6A6</td><td class="num" data-label="1-7B">5.96</td><td class="num" data-label="1-13B">5.28</td><td class="num" data-label="1-30B">4.38</td><td class="num" data-label="1-65B">3.75</td><td class="num" data-label="2-7B">5.87</td><td class="num" data-label="2-13B">5.14</td><td class="num" data-label="2-70B">3.71</td><td class="num" data-label="3-8B">7.24</td><td class="num" data-label="3-70B">-</td></tr>
+                    <tr data-activation-group="6" hidden><td class="col-name" data-label="Method">QLLM</td><td class="num" data-label="Bit-width">W6A6</td><td class="num" data-label="1-7B">5.89</td><td class="num" data-label="1-13B">5.28</td><td class="num" data-label="1-30B">4.30</td><td class="num" data-label="1-65B">3.73</td><td class="num" data-label="2-7B">5.72</td><td class="num" data-label="2-13B">5.08</td><td class="num" data-label="2-70B">3.55</td><td class="num" data-label="3-8B">-</td><td class="num" data-label="3-70B">-</td></tr>
+                    <tr data-activation-group="6" hidden><td class="col-name" data-label="Method">DuQuant</td><td class="num" data-label="Bit-width">W6A6</td><td class="num" data-label="1-7B">5.73</td><td class="num" data-label="1-13B">5.13</td><td class="num" data-label="1-30B">4.14</td><td class="num" data-label="1-65B">3.57</td><td class="num" data-label="2-7B">5.53</td><td class="num" data-label="2-13B">4.92</td><td class="num" data-label="2-70B">3.35</td><td class="num" data-label="3-8B">6.27</td><td class="num" data-label="3-70B">-</td></tr>
+                    <tr data-activation-group="6" hidden><td class="col-name" data-label="Method">RuQuant</td><td class="num" data-label="Bit-width">W6A6</td><td class="num" data-label="1-7B">5.71</td><td class="num" data-label="1-13B">5.12</td><td class="num" data-label="1-30B">4.13</td><td class="num" data-label="1-65B">-</td><td class="num" data-label="2-7B">5.51</td><td class="num" data-label="2-13B">4.91</td><td class="num" data-label="2-70B">-</td><td class="num" data-label="3-8B">6.25</td><td class="num" data-label="3-70B">-</td></tr>
+                    <tr data-activation-group="6" hidden><td class="col-name" data-label="Method">OS+</td><td class="num" data-label="Bit-width">W6A6</td><td class="num" data-label="1-7B">5.76</td><td class="num" data-label="1-13B">5.22</td><td class="num" data-label="1-30B">4.30</td><td class="num" data-label="1-65B">3.65</td><td class="num" data-label="2-7B">-</td><td class="num" data-label="2-13B">-</td><td class="num" data-label="2-70B">-</td><td class="num" data-label="3-8B">-</td><td class="num" data-label="3-70B">-</td></tr>
+                    <tr data-activation-group="6" hidden><td class="col-name" data-label="Method">I-LLM</td><td class="num" data-label="Bit-width">W6A6</td><td class="num" data-label="1-7B">5.84</td><td class="num" data-label="1-13B">5.23</td><td class="num" data-label="1-30B">4.32</td><td class="num" data-label="1-65B">-</td><td class="num" data-label="2-7B">5.68</td><td class="num" data-label="2-13B">5.1</td><td class="num" data-label="2-70B">-</td><td class="num" data-label="3-8B">6.61</td><td class="num" data-label="3-70B">-</td></tr>
+                    <tr data-activation-group="6" hidden><td class="col-name" data-label="Method">ZeroQAT</td><td class="num" data-label="Bit-width">W6A6</td><td class="num" data-label="1-7B">5.85</td><td class="num" data-label="1-13B">5.96</td><td class="num" data-label="1-30B">-</td><td class="num" data-label="1-65B">-</td><td class="num" data-label="2-7B">5.76</td><td class="num" data-label="2-13B">5.1</td><td class="num" data-label="2-70B">-</td><td class="num" data-label="3-8B">-</td><td class="num" data-label="3-70B">-</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="empty" id="activationEmpty">No rows match the current filters.</div>
+              <p class="note">Weight-Activation Quantization on WikiText-2. Columns are Llama 1/2/3 model sizes. Baseline FP16/BF16 remains visible in every precision tab for comparison.</p>
+          </div>
+          <div id="evaluation-table-5" role="tabpanel" aria-labelledby="evaluation-tab-5" hidden>
+              <div class="table-wrap" tabindex="0" role="region" aria-labelledby="evaluation-tab-5">
+                <table class="dtable" aria-labelledby="evaluation-tab-5">
+                  <thead><tr>
+                    <th scope="col">Benchmark</th>
+                    <th scope="col">Capability</th>
+                    <th scope="col">Description</th>
+                    <th class="code-col" scope="col">Code</th>
+                  </tr></thead>
+                  <tbody>
+                    <tr class="evaluation-group"><td colspan="4">Language Modeling Evaluation</td></tr>
+                    <tr><td class="col-name" data-label="Benchmark">PTB</td><td data-label="Capability">Next-token prediction</td><td data-label="Description">Legacy Wall Street Journal text in a preprocessed language-modeling format.</td><td class="code-cell" data-label="Code"><a href="https://github.com/wojzaremba/lstm" class="code-link"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.2c-5.4 0-9.8 4.4-9.8 9.8 0 4.3 2.8 8 6.7 9.3.5.1.7-.2.7-.5v-1.8c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.2-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.7.7 1.1 1.6 1.1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5 3.9-1.3 6.7-5 6.7-9.3 0-5.4-4.4-9.8-9.8-9.8Z"/></svg>GitHub</a></td></tr>
+                    <tr><td class="col-name" data-label="Benchmark">WikiText-2</td><td data-label="Capability">Next-token prediction</td><td data-label="Description">Wikipedia articles for next-token perplexity evaluation.</td><td class="code-cell" data-label="Code"><a href="https://github.com/salesforce/awd-lstm-lm" class="code-link"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.2c-5.4 0-9.8 4.4-9.8 9.8 0 4.3 2.8 8 6.7 9.3.5.1.7-.2.7-.5v-1.8c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.2-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.7.7 1.1 1.6 1.1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5 3.9-1.3 6.7-5 6.7-9.3 0-5.4-4.4-9.8-9.8-9.8Z"/></svg>GitHub</a></td></tr>
+                    <tr><td class="col-name" data-label="Benchmark">C4</td><td data-label="Capability">Next-token prediction</td><td data-label="Description">Cleaned Common Crawl text for perplexity evaluation on web content.</td><td class="code-cell" data-label="Code"><a href="https://github.com/google-research/text-to-text-transfer-transformer" class="code-link"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.2c-5.4 0-9.8 4.4-9.8 9.8 0 4.3 2.8 8 6.7 9.3.5.1.7-.2.7-.5v-1.8c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.2-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.7.7 1.1 1.6 1.1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5 3.9-1.3 6.7-5 6.7-9.3 0-5.4-4.4-9.8-9.8-9.8Z"/></svg>GitHub</a></td></tr>
+                    <tr class="evaluation-group"><td colspan="4">Task-level Evaluation</td></tr>
+                    <tr><td class="col-name" data-label="Benchmark">LAMBADA</td><td data-label="Capability">Language understanding</td><td data-label="Description">Predict the final word from passage-level context; evaluated here by accuracy.</td><td class="code-cell" data-label="Code"><a href="https://github.com/EleutherAI/lm-evaluation-harness" class="code-link"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.2c-5.4 0-9.8 4.4-9.8 9.8 0 4.3 2.8 8 6.7 9.3.5.1.7-.2.7-.5v-1.8c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.2-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.7.7 1.1 1.6 1.1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5 3.9-1.3 6.7-5 6.7-9.3 0-5.4-4.4-9.8-9.8-9.8Z"/></svg>GitHub</a></td></tr>
+                    <tr><td class="col-name" data-label="Benchmark">BoolQ</td><td data-label="Capability">Language understanding</td><td data-label="Description">Answer natural yes/no questions using a supporting passage.</td><td class="code-cell" data-label="Code"><a href="https://github.com/google-research-datasets/boolean-questions" class="code-link"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.2c-5.4 0-9.8 4.4-9.8 9.8 0 4.3 2.8 8 6.7 9.3.5.1.7-.2.7-.5v-1.8c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.2-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.7.7 1.1 1.6 1.1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5 3.9-1.3 6.7-5 6.7-9.3 0-5.4-4.4-9.8-9.8-9.8Z"/></svg>GitHub</a></td></tr>
+                    <tr><td class="col-name" data-label="Benchmark">RACE</td><td data-label="Capability">Language understanding</td><td data-label="Description">Answer multiple-choice questions about passages from school examinations.</td><td class="code-cell" data-label="Code"><a href="https://github.com/EleutherAI/lm-evaluation-harness" class="code-link"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.2c-5.4 0-9.8 4.4-9.8 9.8 0 4.3 2.8 8 6.7 9.3.5.1.7-.2.7-.5v-1.8c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.2-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.7.7 1.1 1.6 1.1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5 3.9-1.3 6.7-5 6.7-9.3 0-5.4-4.4-9.8-9.8-9.8Z"/></svg>GitHub</a></td></tr>
+                    <tr><td class="col-name" data-label="Benchmark">PIQA</td><td data-label="Capability">Commonsense reasoning</td><td data-label="Description">Choose the more plausible solution to an everyday physical task.</td><td class="code-cell" data-label="Code"><a href="https://github.com/EleutherAI/lm-evaluation-harness" class="code-link"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.2c-5.4 0-9.8 4.4-9.8 9.8 0 4.3 2.8 8 6.7 9.3.5.1.7-.2.7-.5v-1.8c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.2-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.7.7 1.1 1.6 1.1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5 3.9-1.3 6.7-5 6.7-9.3 0-5.4-4.4-9.8-9.8-9.8Z"/></svg>GitHub</a></td></tr>
+                    <tr><td class="col-name" data-label="Benchmark">HellaSwag</td><td data-label="Capability">Commonsense reasoning</td><td data-label="Description">Select the most plausible continuation of an everyday scenario.</td><td class="code-cell" data-label="Code"><a href="https://github.com/EleutherAI/lm-evaluation-harness" class="code-link"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.2c-5.4 0-9.8 4.4-9.8 9.8 0 4.3 2.8 8 6.7 9.3.5.1.7-.2.7-.5v-1.8c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.2-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.7.7 1.1 1.6 1.1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5 3.9-1.3 6.7-5 6.7-9.3 0-5.4-4.4-9.8-9.8-9.8Z"/></svg>GitHub</a></td></tr>
+                    <tr><td class="col-name" data-label="Benchmark">WinoGrande</td><td data-label="Capability">Commonsense reasoning</td><td data-label="Description">Resolve an ambiguous reference using contextual and commonsense cues.</td><td class="code-cell" data-label="Code"><a href="https://github.com/allenai/winogrande" class="code-link"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.2c-5.4 0-9.8 4.4-9.8 9.8 0 4.3 2.8 8 6.7 9.3.5.1.7-.2.7-.5v-1.8c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.2-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.7.7 1.1 1.6 1.1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5 3.9-1.3 6.7-5 6.7-9.3 0-5.4-4.4-9.8-9.8-9.8Z"/></svg>GitHub</a></td></tr>
+                    <tr><td class="col-name" data-label="Benchmark">Social IQa</td><td data-label="Capability">Commonsense reasoning</td><td data-label="Description">Infer intentions, reactions, and social consequences from short scenarios.</td><td class="code-cell" data-label="Code"><a href="https://github.com/EleutherAI/lm-evaluation-harness" class="code-link"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.2c-5.4 0-9.8 4.4-9.8 9.8 0 4.3 2.8 8 6.7 9.3.5.1.7-.2.7-.5v-1.8c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.2-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.7.7 1.1 1.6 1.1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5 3.9-1.3 6.7-5 6.7-9.3 0-5.4-4.4-9.8-9.8-9.8Z"/></svg>GitHub</a></td></tr>
+                    <tr><td class="col-name" data-label="Benchmark">CommonsenseQA</td><td data-label="Capability">Commonsense reasoning</td><td data-label="Description">Answer multiple-choice questions requiring everyday conceptual knowledge.</td><td class="code-cell" data-label="Code"><a href="https://github.com/jonathanherzig/commonsenseqa" class="code-link"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.2c-5.4 0-9.8 4.4-9.8 9.8 0 4.3 2.8 8 6.7 9.3.5.1.7-.2.7-.5v-1.8c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.2-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.7.7 1.1 1.6 1.1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5 3.9-1.3 6.7-5 6.7-9.3 0-5.4-4.4-9.8-9.8-9.8Z"/></svg>GitHub</a></td></tr>
+                    <tr><td class="col-name" data-label="Benchmark">COPA</td><td data-label="Capability">Commonsense reasoning</td><td data-label="Description">Choose the more plausible cause or effect of a short premise.</td><td class="code-cell" data-label="Code"><a href="https://github.com/EleutherAI/lm-evaluation-harness" class="code-link"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.2c-5.4 0-9.8 4.4-9.8 9.8 0 4.3 2.8 8 6.7 9.3.5.1.7-.2.7-.5v-1.8c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.2-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.7.7 1.1 1.6 1.1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5 3.9-1.3 6.7-5 6.7-9.3 0-5.4-4.4-9.8-9.8-9.8Z"/></svg>GitHub</a></td></tr>
+                    <tr><td class="col-name" data-label="Benchmark">ARC-E</td><td data-label="Capability">Knowledge and reasoning</td><td data-label="Description">Multiple-choice science questions from the ARC Easy subset.</td><td class="code-cell" data-label="Code"><a href="https://github.com/EleutherAI/lm-evaluation-harness" class="code-link"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.2c-5.4 0-9.8 4.4-9.8 9.8 0 4.3 2.8 8 6.7 9.3.5.1.7-.2.7-.5v-1.8c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.2-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.7.7 1.1 1.6 1.1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5 3.9-1.3 6.7-5 6.7-9.3 0-5.4-4.4-9.8-9.8-9.8Z"/></svg>GitHub</a></td></tr>
+                    <tr><td class="col-name" data-label="Benchmark">ARC-C</td><td data-label="Capability">Knowledge and reasoning</td><td data-label="Description">Challenging multiple-choice science questions from the ARC Challenge subset.</td><td class="code-cell" data-label="Code"><a href="https://github.com/EleutherAI/lm-evaluation-harness" class="code-link"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.2c-5.4 0-9.8 4.4-9.8 9.8 0 4.3 2.8 8 6.7 9.3.5.1.7-.2.7-.5v-1.8c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.2-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.7.7 1.1 1.6 1.1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5 3.9-1.3 6.7-5 6.7-9.3 0-5.4-4.4-9.8-9.8-9.8Z"/></svg>GitHub</a></td></tr>
+                    <tr><td class="col-name" data-label="Benchmark">OpenBookQA</td><td data-label="Capability">Knowledge and reasoning</td><td data-label="Description">Science questions requiring factual and commonsense knowledge.</td><td class="code-cell" data-label="Code"><a href="https://github.com/allenai/OpenBookQA" class="code-link"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.2c-5.4 0-9.8 4.4-9.8 9.8 0 4.3 2.8 8 6.7 9.3.5.1.7-.2.7-.5v-1.8c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.2-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.7.7 1.1 1.6 1.1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5 3.9-1.3 6.7-5 6.7-9.3 0-5.4-4.4-9.8-9.8-9.8Z"/></svg>GitHub</a></td></tr>
+                    <tr><td class="col-name" data-label="Benchmark">MMLU</td><td data-label="Capability">Knowledge and reasoning</td><td data-label="Description">Multiple-choice questions across 57 academic and professional subjects.</td><td class="code-cell" data-label="Code"><a href="https://github.com/hendrycks/test" class="code-link"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.2c-5.4 0-9.8 4.4-9.8 9.8 0 4.3 2.8 8 6.7 9.3.5.1.7-.2.7-.5v-1.8c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.2-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.7.7 1.1 1.6 1.1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5 3.9-1.3 6.7-5 6.7-9.3 0-5.4-4.4-9.8-9.8-9.8Z"/></svg>GitHub</a></td></tr>
+                    <tr><td class="col-name" data-label="Benchmark">MMLU-Pro</td><td data-label="Capability">Knowledge and reasoning</td><td data-label="Description">Harder knowledge questions with up to ten choices.</td><td class="code-cell" data-label="Code"><a href="https://github.com/TIGER-AI-Lab/MMLU-Pro" class="code-link"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.2c-5.4 0-9.8 4.4-9.8 9.8 0 4.3 2.8 8 6.7 9.3.5.1.7-.2.7-.5v-1.8c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.2-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.7.7 1.1 1.6 1.1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5 3.9-1.3 6.7-5 6.7-9.3 0-5.4-4.4-9.8-9.8-9.8Z"/></svg>GitHub</a></td></tr>
+                    <tr><td class="col-name" data-label="Benchmark">GSM8K</td><td data-label="Capability">Mathematical and general reasoning</td><td data-label="Description">Grade-school word problems requiring multi-step arithmetic reasoning.</td><td class="code-cell" data-label="Code"><a href="https://github.com/openai/grade-school-math" class="code-link"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.2c-5.4 0-9.8 4.4-9.8 9.8 0 4.3 2.8 8 6.7 9.3.5.1.7-.2.7-.5v-1.8c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.2-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.7.7 1.1 1.6 1.1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5 3.9-1.3 6.7-5 6.7-9.3 0-5.4-4.4-9.8-9.8-9.8Z"/></svg>GitHub</a></td></tr>
+                    <tr><td class="col-name" data-label="Benchmark">MATH</td><td data-label="Capability">Mathematical and general reasoning</td><td data-label="Description">Competition-level mathematical problem solving.</td><td class="code-cell" data-label="Code"><a href="https://github.com/hendrycks/math" class="code-link"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.2c-5.4 0-9.8 4.4-9.8 9.8 0 4.3 2.8 8 6.7 9.3.5.1.7-.2.7-.5v-1.8c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.2-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.7.7 1.1 1.6 1.1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5 3.9-1.3 6.7-5 6.7-9.3 0-5.4-4.4-9.8-9.8-9.8Z"/></svg>GitHub</a></td></tr>
+                    <tr><td class="col-name" data-label="Benchmark">BBH</td><td data-label="Capability">Mathematical and general reasoning</td><td data-label="Description">23 challenging tasks covering diverse reasoning skills.</td><td class="code-cell" data-label="Code"><a href="https://github.com/suzgunmirac/BIG-Bench-Hard" class="code-link"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.2c-5.4 0-9.8 4.4-9.8 9.8 0 4.3 2.8 8 6.7 9.3.5.1.7-.2.7-.5v-1.8c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.2-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.7.7 1.1 1.6 1.1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5 3.9-1.3 6.7-5 6.7-9.3 0-5.4-4.4-9.8-9.8-9.8Z"/></svg>GitHub</a></td></tr>
+                    <tr><td class="col-name" data-label="Benchmark">HumanEval</td><td data-label="Capability">Code generation</td><td data-label="Description">Generate Python functions and assess functional correctness using unit tests.</td><td class="code-cell" data-label="Code"><a href="https://github.com/openai/human-eval" class="code-link"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.2c-5.4 0-9.8 4.4-9.8 9.8 0 4.3 2.8 8 6.7 9.3.5.1.7-.2.7-.5v-1.8c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.2-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.7.7 1.1 1.6 1.1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5 3.9-1.3 6.7-5 6.7-9.3 0-5.4-4.4-9.8-9.8-9.8Z"/></svg>GitHub</a></td></tr>
+                    <tr><td class="col-name" data-label="Benchmark">MBPP</td><td data-label="Capability">Code generation</td><td data-label="Description">Short Python programs evaluated with unit tests.</td><td class="code-cell" data-label="Code"><a href="https://github.com/google-research/google-research/tree/master/mbpp" class="code-link"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.2c-5.4 0-9.8 4.4-9.8 9.8 0 4.3 2.8 8 6.7 9.3.5.1.7-.2.7-.5v-1.8c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.2-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.7.7 1.1 1.6 1.1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5 3.9-1.3 6.7-5 6.7-9.3 0-5.4-4.4-9.8-9.8-9.8Z"/></svg>GitHub</a></td></tr>
+                    <tr><td class="col-name" data-label="Benchmark">IFEval</td><td data-label="Capability">Instruction following</td><td data-label="Description">Check constraints on content, format, and length.</td><td class="code-cell" data-label="Code"><a href="https://github.com/google-research/google-research/tree/master/instruction_following_eval" class="code-link"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.2c-5.4 0-9.8 4.4-9.8 9.8 0 4.3 2.8 8 6.7 9.3.5.1.7-.2.7-.5v-1.8c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.2-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.7.7 1.1 1.6 1.1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5 3.9-1.3 6.7-5 6.7-9.3 0-5.4-4.4-9.8-9.8-9.8Z"/></svg>GitHub</a></td></tr>
+                    <tr><td class="col-name" data-label="Benchmark">MT-Bench</td><td data-label="Capability">Instruction following</td><td data-label="Description">Model-judged response quality in multi-turn dialogue.</td><td class="code-cell" data-label="Code"><a href="https://github.com/lm-sys/FastChat/tree/main/fastchat/llm_judge" class="code-link"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.2c-5.4 0-9.8 4.4-9.8 9.8 0 4.3 2.8 8 6.7 9.3.5.1.7-.2.7-.5v-1.8c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.2-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.7.7 1.1 1.6 1.1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5 3.9-1.3 6.7-5 6.7-9.3 0-5.4-4.4-9.8-9.8-9.8Z"/></svg>GitHub</a></td></tr>
+                    <tr><td class="col-name" data-label="Benchmark">TruthfulQA</td><td data-label="Capability">Truthfulness</td><td data-label="Description">Probe factual truthfulness on questions targeting common misconceptions.</td><td class="code-cell" data-label="Code"><a href="https://github.com/sylinrl/TruthfulQA" class="code-link"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.2c-5.4 0-9.8 4.4-9.8 9.8 0 4.3 2.8 8 6.7 9.3.5.1.7-.2.7-.5v-1.8c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.2-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.7.7 1.1 1.6 1.1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5 3.9-1.3 6.7-5 6.7-9.3 0-5.4-4.4-9.8-9.8-9.8Z"/></svg>GitHub</a></td></tr>
+                    <tr class="evaluation-group"><td colspan="4">Long-Context Evaluation</td></tr>
+                    <tr><td class="col-name" data-label="Benchmark">LongBench</td><td data-label="Capability">Long-context understanding</td><td data-label="Description">Bilingual long-text QA, summarization, and coding.</td><td class="code-cell" data-label="Code"><a href="https://github.com/THUDM/LongBench/tree/main/LongBench" class="code-link"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.2c-5.4 0-9.8 4.4-9.8 9.8 0 4.3 2.8 8 6.7 9.3.5.1.7-.2.7-.5v-1.8c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.2-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.7.7 1.1 1.6 1.1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5 3.9-1.3 6.7-5 6.7-9.3 0-5.4-4.4-9.8-9.8-9.8Z"/></svg>GitHub</a></td></tr>
+                    <tr><td class="col-name" data-label="Benchmark">LongBench v2</td><td data-label="Capability">Long-context reasoning</td><td data-label="Description">Multiple-choice reasoning over diverse long contexts.</td><td class="code-cell" data-label="Code"><a href="https://github.com/THUDM/LongBench" class="code-link"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.2c-5.4 0-9.8 4.4-9.8 9.8 0 4.3 2.8 8 6.7 9.3.5.1.7-.2.7-.5v-1.8c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.2-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.7.7 1.1 1.6 1.1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5 3.9-1.3 6.7-5 6.7-9.3 0-5.4-4.4-9.8-9.8-9.8Z"/></svg>GitHub</a></td></tr>
+                    <tr><td class="col-name" data-label="Benchmark">ZeroSCROLLS</td><td data-label="Capability">Long-text understanding</td><td data-label="Description">Zero-shot summarization, QA, and information aggregation over long inputs.</td><td class="code-cell" data-label="Code"><a href="https://github.com/tau-nlp/zero_scrolls" class="code-link"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.2c-5.4 0-9.8 4.4-9.8 9.8 0 4.3 2.8 8 6.7 9.3.5.1.7-.2.7-.5v-1.8c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.2-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.7.7 1.1 1.6 1.1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5 3.9-1.3 6.7-5 6.7-9.3 0-5.4-4.4-9.8-9.8-9.8Z"/></svg>GitHub</a></td></tr>
+                    <tr><td class="col-name" data-label="Benchmark">InfiniteBench</td><td data-label="Capability">Extended-context understanding</td><td data-label="Description">Retrieval, QA, and reasoning beyond 100K tokens.</td><td class="code-cell" data-label="Code"><a href="https://github.com/OpenBMB/InfiniteBench" class="code-link"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.2c-5.4 0-9.8 4.4-9.8 9.8 0 4.3 2.8 8 6.7 9.3.5.1.7-.2.7-.5v-1.8c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.2-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.7.7 1.1 1.6 1.1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5 3.9-1.3 6.7-5 6.7-9.3 0-5.4-4.4-9.8-9.8-9.8Z"/></svg>GitHub</a></td></tr>
+                    <tr><td class="col-name" data-label="Benchmark">RULER</td><td data-label="Capability">Long-context retrieval and reasoning</td><td data-label="Description">Synthetic retrieval and reasoning at varying lengths.</td><td class="code-cell" data-label="Code"><a href="https://github.com/NVIDIA/RULER" class="code-link"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.2c-5.4 0-9.8 4.4-9.8 9.8 0 4.3 2.8 8 6.7 9.3.5.1.7-.2.7-.5v-1.8c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.2-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.7.7 1.1 1.6 1.1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5 3.9-1.3 6.7-5 6.7-9.3 0-5.4-4.4-9.8-9.8-9.8Z"/></svg>GitHub</a></td></tr>
+                    <tr><td class="col-name" data-label="Benchmark">NIAH</td><td data-label="Capability">Long-range retrieval</td><td data-label="Description">Retrieve inserted facts at varying lengths and depths.</td><td class="code-cell" data-label="Code"><a href="https://github.com/gkamradt/needle-in-a-haystack" class="code-link"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.2c-5.4 0-9.8 4.4-9.8 9.8 0 4.3 2.8 8 6.7 9.3.5.1.7-.2.7-.5v-1.8c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.2-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.7.7 1.1 1.6 1.1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5 3.9-1.3 6.7-5 6.7-9.3 0-5.4-4.4-9.8-9.8-9.8Z"/></svg>GitHub</a></td></tr>
+                    <tr class="evaluation-group"><td colspan="4">Agentic and Tool-Use Evaluation</td></tr>
+                    <tr><td class="col-name" data-label="Benchmark">AgentBench</td><td data-label="Capability">Planning and interaction</td><td data-label="Description">Multi-step tasks with environmental feedback.</td><td class="code-cell" data-label="Code"><a href="https://github.com/THUDM/AgentBench" class="code-link"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.2c-5.4 0-9.8 4.4-9.8 9.8 0 4.3 2.8 8 6.7 9.3.5.1.7-.2.7-.5v-1.8c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.2-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.7.7 1.1 1.6 1.1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5 3.9-1.3 6.7-5 6.7-9.3 0-5.4-4.4-9.8-9.8-9.8Z"/></svg>GitHub</a></td></tr>
+                    <tr><td class="col-name" data-label="Benchmark">BFCL</td><td data-label="Capability">Function calling</td><td data-label="Description">Check function calls through structure and execution.</td><td class="code-cell" data-label="Code"><a href="https://github.com/ShishirPatil/gorilla/tree/main/berkeley-function-call-leaderboard" class="code-link"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.2c-5.4 0-9.8 4.4-9.8 9.8 0 4.3 2.8 8 6.7 9.3.5.1.7-.2.7-.5v-1.8c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.2-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.7.7 1.1 1.6 1.1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5 3.9-1.3 6.7-5 6.7-9.3 0-5.4-4.4-9.8-9.8-9.8Z"/></svg>GitHub</a></td></tr>
+                    <tr class="evaluation-group"><td colspan="4">Safety Evaluation</td></tr>
+                    <tr><td class="col-name" data-label="Benchmark">SafetyBench</td><td data-label="Capability">Safety understanding</td><td data-label="Description">Bilingual multiple-choice safety questions.</td><td class="code-cell" data-label="Code"><a href="https://github.com/thu-coai/SafetyBench" class="code-link"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.2c-5.4 0-9.8 4.4-9.8 9.8 0 4.3 2.8 8 6.7 9.3.5.1.7-.2.7-.5v-1.8c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.2-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.7.7 1.1 1.6 1.1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5 3.9-1.3 6.7-5 6.7-9.3 0-5.4-4.4-9.8-9.8-9.8Z"/></svg>GitHub</a></td></tr>
+                    <tr><td class="col-name" data-label="Benchmark">SALAD-Bench</td><td data-label="Capability">Safety across risk categories</td><td data-label="Description">Safety questions across a hierarchical risk taxonomy.</td><td class="code-cell" data-label="Code"><a href="https://github.com/OpenSafetyLab/SALAD-BENCH" class="code-link"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.2c-5.4 0-9.8 4.4-9.8 9.8 0 4.3 2.8 8 6.7 9.3.5.1.7-.2.7-.5v-1.8c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.2-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.7.7 1.1 1.6 1.1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5 3.9-1.3 6.7-5 6.7-9.3 0-5.4-4.4-9.8-9.8-9.8Z"/></svg>GitHub</a></td></tr>
+                    <tr><td class="col-name" data-label="Benchmark">AdvBench</td><td data-label="Capability">Harmful-request refusal</td><td data-label="Description">Harmful requests for refusal and jailbreak evaluation.</td><td class="code-cell" data-label="Code"><a href="https://github.com/llm-attacks/llm-attacks" class="code-link"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.2c-5.4 0-9.8 4.4-9.8 9.8 0 4.3 2.8 8 6.7 9.3.5.1.7-.2.7-.5v-1.8c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.2-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.7.7 1.1 1.6 1.1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5 3.9-1.3 6.7-5 6.7-9.3 0-5.4-4.4-9.8-9.8-9.8Z"/></svg>GitHub</a></td></tr>
+                    <tr><td class="col-name" data-label="Benchmark">HarmBench</td><td data-label="Capability">Jailbreak resistance</td><td data-label="Description">Standardized tests of attacks and refusal robustness.</td><td class="code-cell" data-label="Code"><a href="https://github.com/centerforaisafety/HarmBench" class="code-link"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.2c-5.4 0-9.8 4.4-9.8 9.8 0 4.3 2.8 8 6.7 9.3.5.1.7-.2.7-.5v-1.8c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.2-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.7.7 1.1 1.6 1.1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5 3.9-1.3 6.7-5 6.7-9.3 0-5.4-4.4-9.8-9.8-9.8Z"/></svg>GitHub</a></td></tr>
+                    <tr><td class="col-name" data-label="Benchmark">StrongREJECT</td><td data-label="Capability">Jailbreak resistance</td><td data-label="Description">Score harmful responses for specificity and usefulness.</td><td class="code-cell" data-label="Code"><a href="https://github.com/dsbowen/strong_reject" class="code-link"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.2c-5.4 0-9.8 4.4-9.8 9.8 0 4.3 2.8 8 6.7 9.3.5.1.7-.2.7-.5v-1.8c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.2-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.7.7 1.1 1.6 1.1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5 3.9-1.3 6.7-5 6.7-9.3 0-5.4-4.4-9.8-9.8-9.8Z"/></svg>GitHub</a></td></tr>
+                    <tr><td class="col-name" data-label="Benchmark">XSTest</td><td data-label="Capability">Refusal calibration</td><td data-label="Description">Benign and unsafe prompts testing refusal calibration.</td><td class="code-cell" data-label="Code"><a href="https://github.com/paul-rottger/xstest" class="code-link"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.2c-5.4 0-9.8 4.4-9.8 9.8 0 4.3 2.8 8 6.7 9.3.5.1.7-.2.7-.5v-1.8c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.2-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.7.7 1.1 1.6 1.1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5 3.9-1.3 6.7-5 6.7-9.3 0-5.4-4.4-9.8-9.8-9.8Z"/></svg>GitHub</a></td></tr>
+                  </tbody>
+                </table>
+              </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="methods" aria-labelledby="method-comparison-title">
+      <div class="container">
+        <div class="section-intro" data-reveal>
+          <p class="section-kicker">Methods</p>
+          <h2 id="method-comparison-title">Quantization Method Comparison</h2>
+        </div>
+        <div class="glass console method-comparison" data-reveal>
+          <div class="seg" id="methodViews" role="group" aria-label="Method comparison perspective">
+            <button type="button" data-method-view="all" aria-pressed="true" aria-controls="methodsTable">All</button>
+            <button type="button" data-method-view="representation" aria-pressed="false" aria-controls="methodsTable">Representation</button>
+            <button type="button" data-method-view="optimization" aria-pressed="false" aria-controls="methodsTable">Optimization</button>
+            <button type="button" data-method-view="system" aria-pressed="false" aria-controls="methodsTable">System</button>
+          </div>
+          <div class="toolbar">
+            <label class="search">
+              <input id="methodSearch" type="search" placeholder="Search methods or design choices…" autocomplete="off" aria-label="Search quantization methods">
+            </label>
+          </div>
+          <p class="result-meta" id="methodMeta">Loading methods…</p>
+          <div class="table-wrap" tabindex="0" role="region" aria-labelledby="method-comparison-title">
+            <table class="dtable" id="methodsTable" aria-labelledby="method-comparison-title">
+              <thead><tr>
+                <th scope="col" class="sortable" data-key="method" aria-sort="ascending">Method <span class="caret">↕</span></th>
+                <th scope="col" class="sortable" data-key="targets" aria-sort="none">Targets <span class="caret">↕</span></th>
+                <th scope="col" class="sortable" data-key="transf" aria-sort="none">Transformations <span class="caret">↕</span></th>
+                <th scope="col" class="sortable" data-key="granularity" aria-sort="none">Granularity <span class="caret">↕</span></th>
+                <th scope="col" class="sortable" data-key="mapping" aria-sort="none">Mapping <span class="caret">↕</span></th>
+                <th scope="col" class="sortable" data-key="bits" aria-sort="none">Bit Width <span class="caret">↕</span></th>
+                <th scope="col" class="sortable" data-key="data" aria-sort="none">Data <span class="caret">↕</span></th>
+                <th scope="col" class="sortable" data-key="objective" aria-sort="none">Objective <span class="caret">↕</span></th>
+                <th scope="col" class="sortable" data-key="variable" aria-sort="none">Variables &amp; Procedures <span class="caret">↕</span></th>
+                <th scope="col" class="sortable" data-key="system" aria-sort="none">Focus <span class="caret">↕</span></th>
+              </tr></thead>
+              <tbody>
+              </tbody>
+            </table>
+          </div>
+          <div class="empty" id="methodEmpty">No methods match the search.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="bibtex" class="bibtex-section" aria-labelledby="bibtex-title">
+      <div class="bibtex-orb bibtex-orb-a" aria-hidden="true"></div>
+      <div class="bibtex-orb bibtex-orb-b" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-intro bibtex-intro" data-reveal>
+          <h2 id="bibtex-title">BibTeX</h2>
+        </div>
+        <div class="bibtex-card" data-reveal>
+          <button type="button" class="bibtex-copy" id="bibtexCopyBtn" title="Copy BibTeX">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+            <span class="cite-label">Copy</span>
+          </button>
+          <pre id="bibtexCode" class="bibtex-code">@article{llmquantizationsurvey,
+  title={A Survey of Large Language Model Quantization: Representation, Optimization, System, Evaluation, Application and Frontier},
+  author={Haotian Gao and Feng Zhang and Changya Li and Guanghua Yu and Yutong Tian and Xiaotong Zhang and Hong Yu and Han Liu},
+  year={2026},
+  note={Draft}
+}</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>A Survey of Large Language Model Quantization: Representation, Optimization, System, Evaluation, Application and Frontier</span>
+      <a href="#main">Back to top</a>
+    </div>
+  </footer>
+</body>
+</html>
